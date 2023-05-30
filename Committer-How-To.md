@@ -1,24 +1,22 @@
-# Committer How to
-
 ## How to become a committer
 
-* Send good patches to ruby-core list. Send patches, send patches and send patches. Someday the core team will say "OK, commit it by yourself" and you will be granted commit right.
+* Send good patches to ruby-core list. Send patches, send patches and send patches. Someday the core team will say "OK, commit it by yourself" and you will be granted commit rights.
 * Port Ruby to a non-POSIX platform. The core team will grant you to the permission so that you can maintain Ruby for that platform.
-* Write a great library. If the core team wanted to add the library to Ruby's standard library, you will be granted the right so that you can maintain it.
-  * This way is very hard because RubyGems made it easy for users to installing a new library.
+* Write a great library. If the core team wanted to add the library to Ruby's standard library, you will be granted the rights so that you can maintain it.
+  * This way is very hard because RubyGems made it easy for users to instal a new library.
 * Citing from [Linus Torvalds - Part II : Open Voices: The Linux Foundation Podcast](http://linux-foundation.org/weblogs/openvoices/linus-torvalds-part-ii/):
   * <var>Jim Zemlin</var>: Any final advice for an organization or an individual that wants to get involved in working on the Linux front?
   * <var>Linus Torvalds</var>: I get the question of “Where should I start?” fairly often and my advice is just don’t even ask that question. It’s more like if you’re not interested enough in one particular area that you already know what you want to try to do, don’t do it. Just let it go and then when you hit something where you say, “I could do this better” and you actually feel motivated enough that you go from saying that to doing that, you will have answered that question yourself.
 
-## What to do for registering you as a committer
+## How to register you as a committer
 
-1. A committer can suggest to make you as a committer with creating a Misc ticket in Redmine.
+1. An existing committer can suggest to make you a new committer by creating a Misc ticket in [Redmine](https://bugs.ruby-lang.org/).
 2. You need to reply the ticket that you want to be a committer.
-3. Get the approval of matz about getting a commit right. This is also need to be a reply to the ticket.
+3. Matz replies to the ticket with his approval.
 
 (It is recommended that the proposer get a rough consensus of committers who are working in the area which you will work in. With the consensus committers will review your commit and help if you wonder something after you become a committer)
 
-After the approval, Send a mail with the following information to &lt;cvs-admin AT ruby-lang.org&gt;. [[ruby-dev:23675](http://blade.nagaokaut.ac.jp/cgi-bin/scat.rb/ruby/ruby-dev/23675)], [[ruby-dev:24652](http://blade.nagaokaut.ac.jp/cgi-bin/scat.rb/ruby/ruby-dev/24652)]
+After the approval, Send a mail with the following information to &lt;cvs-admin AT ruby-lang.org&gt;.
 
 required:
 
@@ -42,7 +40,7 @@ optional:
 
 ## What to do after you become a committer
 
-See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html). And committer needs to care the following things:
+See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html). And committer should do the following things:
 
 * Always build Ruby outside of <code>$(srcdir)</code>
   * e.g. Suppose that there are source codes in <kbd>/path/to/somewhere/src</kbd> and building at <kbd>/path/to/somewhere/obj</kbd>. Then, at <kbd>obj</kbd>, do <kbd>../src/configure</kbd>
@@ -52,16 +50,16 @@ See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_r
 
 ### Consensus
 
-* Never add a new feature or change a spec without discussion on redmine/ruby-core mailing-list nor [[Maintainers|maintainer]]'s permission.
+* Never add a new feature or change a spec without discussion on redmine/ruby-core mailing-list nor [Maintainer](https://github.com/ruby/ruby/blob/master/doc/maintainers.md)'s permission.
 * Especially on interpreter, VM, GC or such core of core, class or method naming get matz's approval.
 * Feel free to commit trivial changes, e.g. typo fix.
-* Gradually learn what needs discussion and what you can commit without discussion. You will do a mistake and the maintainer will complain against it, but don't worry too much.
+* Gradually learn what needs discussion and what you can commit without discussion. You will likely make mistakes and the maintainer might complain, but don't worry too much.
 * Never commit without compiling ruby.  Compiling miniruby is not sufficient.
   1. Do <kbd>make test</kbd> too. (better than just building)
   2. Do <kbd>make test-all</kbd> too. (better than just test)
   3. Do <kbd>make test-spec</kbd> too. (better than just test-all)
 
-### Contact to a maintainer
+### Contact a maintainer
 
 * Some libraries are maintained on their own repository. On those libs the ones in the ruby's repository are just copy.
   * Check https://github.com/ruby/ruby/blob/master/doc/maintainers.md to know maintainers.
@@ -70,7 +68,7 @@ See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_r
 ### Git
 
 * Since April 23, 2019, we mainly use Git for Ruby's version control
-  * `master` and `ruby_2_7` (and future stable branches) are only managed by Git.
+  * `master` and future stable branches are only managed by Git.
   * `ruby_2_6` and older branches are managed by SVN, but they're synced to Git.
 * Branching
   * `master` is for development.
@@ -186,5 +184,5 @@ If you want to know the detail, see [[HowToBackport]].
 
 ## See also
 
-* [[DeveloperHowTo]]
+* [[Developer-How-To]]
 * [[Maintainers]]
