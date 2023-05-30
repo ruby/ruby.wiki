@@ -20,6 +20,14 @@ https://www.travis-ci.com/github/ruby/ruby
 
 * Executed for each commit and pull request
 
+## Cirrus CI
+
+CI for Arm CPU architectures.
+
+https://cirrus-ci.com/github/ruby/ruby/master
+
+* Executed for each commit and pull request
+
 ## Ruby CI
 
 This is a curation site of test results of [chkbuild](https://github.com/ruby/chkbuild) (Ruby's own CI program).
