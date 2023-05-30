@@ -1,8 +1,6 @@
-# C99 usage guideline
+From Ruby 2.7, we require C compiler to support C99 features that work on environments supported by [platform maintainers](https://github.com/ruby/ruby/blob/master/doc/maintainers.md#platform-maintainers).
 
-From Ruby 2.7, we require C compiler to support C99 features that work on environments supported by [platforms maintainers](https://github.com/ruby/ruby/blob/master/doc/maintainers.md#platform-maintainers).
-
-## General rule
+## General rules
 
 * C99 features that cannot be built on Travis/AppVeyor/RubyCI are prohibited.
   * Ruby 2.7 requires Visual Studio 2013+, which is tested on AppVeyor and RubyCI.
