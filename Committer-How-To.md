@@ -184,5 +184,5 @@ If you want to know the detail, see [[HowToBackport]].
 
 ## See also
 
-* [[Developer-How-To]]
-* [[Maintainers]]
+* [Developer How To](Developer-How-To)
+* [Maintainers](https://github.com/ruby/ruby/blob/master/doc/maintainers.md)
