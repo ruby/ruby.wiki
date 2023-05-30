@@ -1,4 +1,4 @@
-Welcome to the ruby # Ruby
+# Ruby
 
 ## NOTE: Please *DO NOT* report security issues via this system.
 
