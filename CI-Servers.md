@@ -1,7 +1,3 @@
-# CI Servers
-
-As of 2021/04/23
-
 ## GitHub Actions
 
 https://github.com/ruby/ruby/actions
