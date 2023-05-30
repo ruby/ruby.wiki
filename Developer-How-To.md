@@ -1,6 +1,4 @@
-# Developer how to
-
-Japanese version: https://bugs.ruby-lang.org/projects/ruby/wiki/DeveloperHowtoJa
+[Japanese version](Developer-How-To-JA)
 
 ## Bug report
 
@@ -363,5 +361,5 @@ For more details, see benchmark/README.md. https://github.com/ruby/ruby/blob/tru
 
 ## See also
 
-* [[CommitterHowto]]
+* [Committer How To](Committer-How-To)
 * [[CIServers]]
