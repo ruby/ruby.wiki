@@ -1,5 +1,3 @@
-# Ruby source code assumptions
-
 Ruby's source code is written assuming the following. It is considered to be extremely difficult to port to an environment not satisfying (any of) them.
 
 ## The Language
