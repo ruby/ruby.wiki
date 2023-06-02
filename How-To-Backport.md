@@ -1,4 +1,4 @@
-# HowToBackport
+# How To Backport
 
 This document is written for branch maintainers.If you are not a branch maintainer, you should not commit directly.Write a backport ticket instead of committing.
 
