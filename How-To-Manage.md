@@ -2,8 +2,6 @@
 
 This article is for Redmine admins.
 
-See also [[HowToRelease]]
-
 ## Add a new member to the project
 
 1. Go Administration page
