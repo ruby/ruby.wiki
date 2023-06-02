@@ -1,6 +1,6 @@
 # How To Backport
 
-This document is written for branch maintainers.If you are not a branch maintainer, you should not commit directly.Write a backport ticket instead of committing.
+This document is written for branch maintainers. If you are not a branch maintainer, you should not commit directly. Write a backport ticket (and optionally prepare a GitHub PR) instead of committing.
 
 * checkout the branch
 * make sure the ticket is on the backport project. (if not, the ticket won't be closed automatically)
