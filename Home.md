@@ -24,7 +24,6 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 * [Committer How To](Committer-How-To)
 * [GitMigrationFAQ](GitMigrationFAQ)
 * [How To Backport](How-To-Backport)
-* [How To Reject](How-To-Reject)
 * [How To Manage](How-To-Manage)
 
 ## Ruby-core
