@@ -37,15 +37,15 @@ There are a few simple steps you should follow in order to receive feedback on y
 
 You can reports downstream issues for the following distributions via their bugtracker:
 
- * {debian}[http://bugs.debian.org/cgi-bin/pkgreport.cgi?src=ruby-defaults]
- * {freebsd}[http://www.freebsd.org/cgi/query-pr-summary.cgi?text=ruby]
- * {redhat}[https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&amp;bug_status=ASSIGNED&amp;bug_status=REOPENED&amp;bug_status=MODIFIED]
- * {macports}[http://trac.macports.org/query?status=assigned&amp;status=new&amp;status=reopened&amp;port=~ruby]
+ * [debian](http://bugs.debian.org/cgi-bin/pkgreport.cgi?src=ruby-defaults)
+ * [freebsd](http://www.freebsd.org/cgi/query-pr-summary.cgi?text=ruby)
+ * [redhat](https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&amp;bug_status=ASSIGNED&amp;bug_status=REOPENED&amp;bug_status=MODIFIED)
+ * [macports](http://trac.macports.org/query?status=assigned&amp;status=new&amp;status=reopened&amp;port=~ruby)
  * etc (add your distribution bug tracker here)
 
 ## Platform Maintainers
 
-For platform specific bugs in Ruby, you can assign your ticket the currentmaintainer for a specific platform.
+For platform specific bugs in Ruby, you can assign your ticket the current maintainer for a specific platform.
 
 The current active platform maintainers are as follows:
 
