@@ -1,5 +1,3 @@
-# Server Resources
-
 ## CDN
 
 * fastly: They provide OpenSource Plan to us.
