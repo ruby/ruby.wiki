@@ -55,5 +55,4 @@ For past meetings please see the [Developers Meeting Archive](Developers-Meeting
 * [[Assumptions]] \(日本語版 [Assumptions JA](Assumptions-JA))
 * [Machine Instructions Trace With GDB](Machine-Instructions-Trace-With-GDB)
 * [Implementation Of Module Prepend](Implementation-Of-Module-Prepend)
-* [[RGenGC]]
 * [Refinements Spec](Refinements-Spec)
