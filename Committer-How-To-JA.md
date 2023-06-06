@@ -1,9 +1,9 @@
 # CommitterHowtoJa
 
-コミッタ固有の事項について。開発者全般については [[DeveloperHowtoJa]] を参照のこと
-英語版: [[CommitterHowto]]
+コミッタ固有の事項について。開発者全般については [Developer How To JA](Developer-How-to-JA) を参照のこと
+英語版: [Committer How To](Committer-How-To)
 
-2022/09/14: 本稿 CommitterHowtoJa は英語版 [[CommitterHowto]] に比べ内容が古くなっています。 **新しい情報は [[CommitterHowto]] の方を参照・更新するようにしてください。**
+2022/09/14: 本稿 [Committer How To JA](Committer-How-To-JA) は英語版 [Committer How To](Committer-How-To) に比べ内容が古くなっています。 **新しい情報は [Committer How To](Committer-How-To) の方を参照・更新するようにしてください。**
 
 ## committer になるには
 
@@ -100,13 +100,13 @@ XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX your@hostname</pre>
   * これ持ってる人ほとんどいない気がする
 * github にアカウントがあるなら your-svn-account@b2dd03c8-39d4-4d8f-98ff-823fe69b080e を Email Addresses に追加する。 ( https://github.com/ruby/ruby/commits/trunk などでアイコンが出てくるようになる)
   * 2016年現在では作れない模様。GitHubにコネがある人は要望を出そう！
-* [[ruby:]]を通読していることが期待されていますが、そんなことが不可能なのもみんな知っているので、何か言われたら「それWikiのどこに載ってる?」と言い返しましょう
+* Ruby:を通読していることが期待されていますが、そんなことが不可能なのもみんな知っているので、何か言われたら「それWikiのどこに載ってる?」と言い返しましょう
 
 ## commit するときには
 
 ### 合意形成
 
-* 仕様変更・機能追加はメーリングリストで合意ができてから or Matzや[[Maintainers|メンテナ]]が認めてから
+* 仕様変更・機能追加はメーリングリストで合意ができてから or Matzや[Maintainers](https://github.com/ruby/ruby/blob/master/doc/maintainers.md)が認めてから
 * typoを直したぐらいのものは勝手にコミットする
 * コミットしてしまって怒られたら戻せばよいので、加減は怒られながら覚えること。
 * minirubyだけでなくruby自体もビルドできることを確認してからコミットする
@@ -162,7 +162,7 @@ XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX your@hostname</pre>
     
     * filename.h (MACRO_NAME): value changed.</pre>
   * Redmine に対する指示を入れられる
-    * [[redmine:WikiJa]] commit log による close。例 fixes [Bug #123]
+    * commit log による close。例 fixes [Bug #123]
     * closeでなくともチケットに関係がある場合は参照を含めるべき。例 see [Feature #123]
   * GitHub に対する指示を入れられる
     * [Closing issues using keywords](https://help.github.com/en/articles/closing-issues-using-keywords)
@@ -170,7 +170,7 @@ XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX your@hostname</pre>
   * Travis CI に対する指示を入れられる
     * [How to skip a build](http://docs.travis-ci.com/user/how-to-skip-a-build/) 例 [skip ci]
 * mail
-  * [[redmine:MailingListJa]] メールの参照
+  * [redmine:MailingListJa](https://ml.ruby-lang.org/mailman3/postorius/lists/ruby-dev.ml.ruby-lang.org/) メールの参照
 * 最近サーバーが別のサーバーに移設され，サーバーサイドのssh鍵が変わっているためgitがエラーを吐く場合は~/.ssh/known_hostsから一旦レコードを消してみるといいかもしれません．
 
 ### RDoc
@@ -281,7 +281,7 @@ carbonのSSHアカウントをもらってSCPでアップロード
 
 ### version.h 更新機構の履歴
 
-* 更新スクリプト [[ruby-dev:19173]]
+* 更新スクリプト ruby-dev:19173
 * 自動更新は停止中 http://jarp.does.notwork.org/diary/200509b.html#200509131
 * 再開している http://jarp.does.notwork.org/diary/200606c.html#200606271
 * Subversion 化で停止中なので各自で更新すること
