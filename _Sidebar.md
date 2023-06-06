@@ -11,10 +11,6 @@
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
 - [CI Servers](CI-Servers)
 - [Server Resources](Server-Resources)
-
-# Processes
-- [Developers Meeting Archive](Developers-Meeting-Archive)
-- [Developers Meeting Realtime Guidelines](Developers-Meeting-Realtime-Guidelines)
 ### For committers
 - [Committer How To](Committer-How-To), [Committer How To JA](Committer-How-To-JA)
 - [Git Migration FAQ JA](Git-Migration-FAQ-JA)
@@ -35,3 +31,5 @@
 # Miscellaneous
 - [Donation](Donation)
 - [Release Engineering](Release-Engineering)
+- [Developers Meeting Archive](Developers-Meeting-Archive)
+- [Developers Meeting Realtime Guidelines](Developers-Meeting-Realtime-Guidelines)
