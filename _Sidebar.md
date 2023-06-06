@@ -6,8 +6,7 @@
 - [How To Request Backport](How-To-Request-Backport)
 - [How To Request Features](How-To-Request-Features)
 ### Technical Information
-- [Assumptions](Assumptions)
-- [AssumptionsJA](AssumptionsJA)
+- [Assumptions](Assumptions), [AssumptionsJA](AssumptionsJA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
 - [CI Servers](CI-Servers)
 - [Server Resources](Server-Resources)
