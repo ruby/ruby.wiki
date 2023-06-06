@@ -1,5 +1,3 @@
-# HowtoReport
-
 How to report bugs in Ruby
 
 日本語版(Japanese version): [How To Report JA](How-To-Report-JA).
