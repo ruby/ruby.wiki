@@ -5,7 +5,7 @@
 - [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA)
 - [How To Request Backport](How-To-Request-Backport)
 - [How To Request Features](How-To-Request-Features)
-## Technical Information
+### Technical Information
 - [Assumptions](Assumptions)
 - [AssumptionsJA](AssumptionsJA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
@@ -15,7 +15,7 @@
 # Processes
 - [Developers Meeting Archive](Developers-Meeting-Archive)
 - [Developers Meeting Realtime Guidelines](Developers-Meeting-Realtime-Guidelines)
-## For committers
+### For committers
 - [Committer How To](Committer-How-To), [Committer How To JA](Committer-How-To-JA)
 - [Git Migration FAQ JA](Git-Migration-FAQ-JA)
 - [How To Backport](How-To-Backport)
