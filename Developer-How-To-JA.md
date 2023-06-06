@@ -1,5 +1,5 @@
 # 開発者の手引き
-English version: [[DeveloperHowto]]
+English version: [Developer How to](Developer-How-To)
 
 ## bug report
 
@@ -27,15 +27,15 @@ English version: [[DeveloperHowto]]
     * VC のバグを回避するために、ポインタを利用する無引数関数は関数定義以外にプロトタイプ宣言をすること
 * 標準
   * C99
-     * Travis/AppVeyor/RubyCI で動作するものに限る。詳細は [[ruby-master:C99]] を参照
-  * [[ruby-master:Assumptions]] も参照
-* Ruby コードの coding style [[ruby-dev:19388]]
+     * Travis/AppVeyor/RubyCI で動作するものに限る。詳細は [C99](C99-Usage-Guidelines) を参照
+  * [[Assumptions]] も参照
+* Ruby コードの coding style 
   * TABなし、2スペースインデント
   * 最終的にはRDoc付加(本人かボランティアかは不問)
   * 変数とメソッドのcamelCaseは非推奨
   * クラス名・モジュール名はCamelCase
   * その他の定数は大文字で_で区切る
-* naming rule [[ruby-list:12517]]
+* naming rule
   * 単語の先頭の文字は必ず大文字
   * 略語は全部大文字
 
