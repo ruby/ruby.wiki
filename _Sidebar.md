@@ -1,5 +1,5 @@
 # Development
-## How Tos
+### How Tos
 - [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA)
 - [How To Contribute](How-To-Contribute)
 - [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA)
