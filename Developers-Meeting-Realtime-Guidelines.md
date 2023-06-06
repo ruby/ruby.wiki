@@ -1,6 +1,3 @@
-DevelopersMeetingRealtimeGuidelines
-===================================
-
 ## DevelopersMeeting is not ...
 
 * a decision making body
