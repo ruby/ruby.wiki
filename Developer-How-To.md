@@ -362,4 +362,4 @@ For more details, see benchmark/README.md. https://github.com/ruby/ruby/blob/tru
 ## See also
 
 * [Committer How To](Committer-How-To)
-* [[CIServers]]
+* [CI Servers](CI-Servers)
