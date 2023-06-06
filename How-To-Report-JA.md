@@ -1,6 +1,4 @@
-# Ruby バグレポートガイドライン
-
-**English version is [[HowToReport]].**
+**English version is [How To Report](How-To-Report).**
 
 ## security issue (脆弱性等) について
 
@@ -96,7 +94,7 @@ Ruby 特有の話
 * gdb でのバックトレースの取り方: `gdb --args ruby foo.rb` で起動し、`run` で実行し、落ちたら `bt` を実行する。
 * rvm を使わずにテストする (rvm 側の問題と切り分けるため)
 * ユニットテストを書けると良い (必須ではない。test/ 以下を参考に)
-* パッチを書いた場合は `make update-rubyspec ; make test-rubyspec ; make check` を確認する (詳しくは [[DeveloperHowtoJa]] を参照) 。
+* パッチを書いた場合は `make update-rubyspec ; make test-rubyspec ; make check` を確認する (詳しくは [Developer How to JA](Developer-How-To-JA) を参照) 。
 
 バグ報告一般の話
 
