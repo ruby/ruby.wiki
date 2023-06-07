@@ -1,5 +1,3 @@
-# ReleaseEngineering32
-
 see also [version independent topics](Release-Engineering).
 
 ## Ruby 3.2
