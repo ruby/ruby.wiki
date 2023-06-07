@@ -145,7 +145,7 @@
 ### The very old stable series of Ruby.
 
 * [Ruby 1.8 Release Plan](Ruby-1.8-Release-Plan), [Ruby 1.8 Release Plan JA](Ruby-1.8-Release-Plan-JA)
-* [Ruby 1.8:BranchPolicy](Ruby-1.8-Branch-Policy) and [Ruby 1.8 Branch Policy JA](Ruby-1.8-Branch-Policy-JA)
+* [Ruby 1.8 Branch Policy](Ruby-1.8-Branch-Policy) and [Ruby 1.8 Branch Policy JA](Ruby-1.8-Branch-Policy-JA)
 
 
 ### ruby\_1\_8_7
