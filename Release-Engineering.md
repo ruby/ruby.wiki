@@ -124,16 +124,6 @@
 * 2013-02-24: 2.0.0-p0 released
 * Normal maintenance: finished on 2015-02-24
 * Security maintenance: finished on 2016-02-24
-* [[ruby-master:20SupportedPlatforms|Supported Platforms]]
-
-see also [[ruby-master:Main|version dependent topics]].
-
-### The old stable series of Ruby.
-
-* [[ruby-master:SupportedPlatforms|Supported Platforms]]
-* [[ruby-master:SupportedPlatformsJa|Supported Platforms]] \(日本語)
-
-see also [[ruby-master:Main|version dependent topics]].
 
 ### ruby\_1\_9_3
 
@@ -154,10 +144,9 @@ see also [[ruby-master:Main|version dependent topics]].
 
 ### The very old stable series of Ruby.
 
-* [[Ruby 1.8:ReleasePlan|Release Plan]] and [[Ruby 1.8:BranchPolicy|Branch Policy]]
-* [[Ruby 1.8:ReleasePlanJa|Release Plan]] and [[Ruby 1.8:BranchPolicyJa|Branch Policy]] \(日本語)
+* [Ruby 1.8 Release Plan](Ruby-1.8-Release-Plan), [Ruby 1.8 Release Plan JA](Ruby-1.8-Release-Plan-JA)
+* [Ruby 1.8:BranchPolicy](Ruby-1.8-Branch-Policy) and [Ruby 1.8 Branch Policy JA](Ruby-1.8-Branch-Policy-JA)
 
-see also [[ruby-18:Main|version dependent topics]].
 
 ### ruby\_1\_8_7
 
