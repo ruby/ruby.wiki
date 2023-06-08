@@ -1,5 +1,3 @@
-# Release Engineering
-
 ## Versioning Policy
 
 ### since release of 2.1.0(includes 2.1.0)
