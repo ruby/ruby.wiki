@@ -1,5 +1,3 @@
-# Donation
-
 (background: [Misc #11783](https://bugs.ruby-lang.org/issues/11783) "Do you have any idea if you have a budgets?")
 
 If you want to donate Ruby development, you have several options.
