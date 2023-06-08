@@ -1,0 +1,1 @@
+All information about the monthly Developers' Meeting including guidelines and archives, is available in https://github.com/ruby/dev-meeting-log
