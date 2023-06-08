@@ -4,7 +4,7 @@
 
 Security vulnerabilities should be reported via an email to security@ruby-lang.org, which is a private mailing list.
 
-DO NOT report them via this redmine because the redmine publishes the reported problems immediately.
+DO NOT report them via redmine because redmine publishes the reported problems immediately.
 
 ## Fix
 
