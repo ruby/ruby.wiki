@@ -153,7 +153,7 @@ Writing RDocs is preferred: see [Documentation Guide](https://docs.ruby-lang.org
 ### Backport field
 
 This is advanced field.
-If you want to know the detail, see [[HowToBackport]].
+If you want to know the detail, see [How to Backport](How-To-Backport).
 
 ## Misc
 
