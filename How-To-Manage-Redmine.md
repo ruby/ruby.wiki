@@ -1,5 +1,3 @@
-# HowToManage
-
 This article is for Redmine admins.
 
 ## Add a new member to the project
