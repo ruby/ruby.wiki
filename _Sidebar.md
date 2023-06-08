@@ -14,7 +14,7 @@
 - [Committer How To](Committer-How-To), [Committer How To JA](Committer-How-To-JA)
 - [Git Migration FAQ JA](Git-Migration-FAQ-JA)
 - [How To Backport](How-To-Backport)
-- [How To Manage](How-To-Manage)
+- [How To Manage Redmine](How-To-Manage-Redmine)
 - [How To Release JA](How-To-Release-JA)
 
 # Policies
