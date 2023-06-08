@@ -5,6 +5,7 @@
 - [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA)
 - [How To Request Backport](How-To-Request-Backport)
 - [How To Request Features](How-To-Request-Features)
+- [Developers Meeting](Developers-Meeting)
 ### Technical Information
 - [Assumptions](Assumptions), [AssumptionsJA](AssumptionsJA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
@@ -30,5 +31,3 @@
 # Miscellaneous
 - [Donation](Donation)
 - [Release Engineering](Release-Engineering)
-- [Developers Meeting Archive](Developers-Meeting-Archive)
-- [Developers Meeting Realtime Guidelines](Developers-Meeting-Realtime-Guidelines)
