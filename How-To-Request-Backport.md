@@ -1,6 +1,3 @@
-How To Request Backport
-====================
-
 ## Principle
 
 Backport is requesting branch maintainers to merge trunk's commits.
