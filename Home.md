@@ -39,13 +39,13 @@ See the [General Maintenance Policy](GeneralMaintenancePolicy) for Ruby.
 
 # Developer Meetings
 
-Realtime Meetings are run according to the [Developers Meeting Realtime Guidelines](Developers-Meeting-Realtime-Guidelines)
+Realtime Meetings are run according to the [Developers Meeting Realtime Guidelines](https://github.com/ruby/dev-meeting-log#developers-meeting-guidelines)
 
 ## Previous Issues for Developers Meetings
 
 [DevelopersMeetings](https://bugs.ruby-lang.org/issues/14770) 
 
-For past meetings please see the [Developers Meeting Archive](Developers-Meeting-Archive).
+For past meetings please see the [Developers Meeting Archive](https://github.com/ruby/dev-meeting-log#developersmeetingarchive).
 
 ## Continuous Build
 * [Ruby CI](http://rubyci.org/)
