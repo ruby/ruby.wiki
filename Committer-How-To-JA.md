@@ -1,5 +1,3 @@
-# CommitterHowtoJa
-
 コミッタ固有の事項について。開発者全般については [Developer How To JA](Developer-How-to-JA) を参照のこと
 英語版: [Committer How To](Committer-How-To)
 
