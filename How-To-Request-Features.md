@@ -1,5 +1,3 @@
-# HowToRequestFeatures
-
 Steps to follow
 
 * Ensure it's a meaningful improvement
