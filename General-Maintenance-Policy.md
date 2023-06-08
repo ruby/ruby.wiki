@@ -11,7 +11,7 @@ For general bug fixes, we will support the latest release until a decision is ma
 
 ## Security fix
 
-After bug fix period has ended, security maintenance will continue until the version is End-of-Life.
+After bug fix period has ended, security maintenance will continue until the version is End-of-Life. See [security](security).
 
 ## End-of-Life and Unsupported Versions
 
