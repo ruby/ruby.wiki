@@ -1,6 +1,7 @@
 # Policies
 - [General Maintenance Policy](General-Maintenance-Policy)
 - [Security](Security)
+- [Versioning Policy](Versioning-Policy)
 
 # Development
 - [Developers Meeting](Developers-Meeting)
