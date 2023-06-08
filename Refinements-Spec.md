@@ -1,7 +1,5 @@
 Please do not edit this page.  [File a new ticket](https://bugs.ruby-lang.org/projects/ruby-trunk/issues/new) instead.
 
-# Refinements Specification
-
 ## Abstract
 
 This documentation describes the specification of Refinements, which provide local class extensions.
