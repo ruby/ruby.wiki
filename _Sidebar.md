@@ -1,11 +1,15 @@
+# Policies
+- [General Maintenance Policy](General-Maintenance-Policy)
+- [Security](Security)
+
 # Development
+- [Developers Meeting](Developers-Meeting)
 ### How Tos
 - [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA)
 - [How To Contribute](How-To-Contribute)
 - [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA)
 - [How To Request Backport](How-To-Request-Backport)
 - [How To Request Features](How-To-Request-Features)
-- [Developers Meeting](Developers-Meeting)
 ### Technical Information
 - [Assumptions](Assumptions), [AssumptionsJA](AssumptionsJA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
@@ -17,10 +21,6 @@
 - [How To Backport](How-To-Backport)
 - [How To Manage Redmine](How-To-Manage-Redmine)
 - [How To Release JA](How-To-Release-JA)
-
-# Policies
-- [General Maintenance Policy](General-Maintenance-Policy)
-- [Security](Security)
 
 # Documentation
 - [Implementation of Module Prepend](Implementation-of-Module-Prepend)
