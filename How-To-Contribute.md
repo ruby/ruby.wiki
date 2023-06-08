@@ -1,7 +1,4 @@
-HowToContribute
-===============
-
-This page is for people who want to contribute patches to Ruby. If you want to report a bug, see [[HowToReport]].
+This page is for people who want to contribute patches to Ruby. If you want to report a bug, see [How To Report](How-To-Report).
 
 ## Before Submitting
 
