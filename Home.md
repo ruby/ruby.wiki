@@ -27,8 +27,6 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 
 ## Ruby-core
 
-See the [General Maintenance Policy](GeneralMaintenancePolicy) for Ruby.
-
 * [Contributors](https://github.com/ruby/ruby/graphs/contributors)
 * [Maintainers](https://github.com/ruby/ruby/blob/master/doc/maintainers.md)
 
