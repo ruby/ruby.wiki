@@ -10,8 +10,8 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 
 ## For Developers
 
-* [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA) \(日本語)
-* [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA) \(日本語)
+* [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA) \(Japanese)
+* [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA) \(Japanese)
 * [How To Request Features](How-To-Request-Features)
 * [How To Request Backport](How-To-Request-Backport)
 * [How To Contribute](How-To-Contribute)
@@ -50,7 +50,7 @@ For past meetings please see the [Developers Meeting Archive](https://github.com
 * [continuous coverage](http://rubyci.org/coverage)
 
 ## Memorandum
-* [[Assumptions]], [Assumptions JA](AssumptionsJA))
+* [[Assumptions]], [Assumptions JA](AssumptionsJA) (Japanese)
 * [Machine Instructions Trace With GDB](Machine-Instructions-Trace-With-GDB)
 * [Implementation Of Module Prepend](Implementation-Of-Module-Prepend)
 * [Refinements Spec](Refinements-Spec)
