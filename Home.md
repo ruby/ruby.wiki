@@ -32,7 +32,8 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 
 ## Release Engineering
 
-* [Release Engineering](Release-Engineering), [How To Release JA](How-To-Release-JA) (Japanese)
+* [Release Engineering](Release-Engineering)
+* [How To Release JA](How-To-Release-JA) (Japanese)
 
 # Developer Meetings
 
