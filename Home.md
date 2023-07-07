@@ -52,5 +52,4 @@ For past meetings please see the [Developers Meeting Archive](https://github.com
 ## Memorandum
 * [[Assumptions]], [Assumptions JA](Assumptions-JA) (Japanese)
 * [Machine Instructions Trace With GDB](Machine-Instructions-Trace-With-GDB)
-* [Implementation Of Module Prepend](Implementation-Of-Module-Prepend)
 * [Refinements Spec](Refinements-Spec)
