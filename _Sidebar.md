@@ -26,7 +26,6 @@
 
 
 # Documentation
-- [Implementation of Module Prepend](Implementation-of-Module-Prepend)
 - [Machine Instructions Trace with GDB](Machine-Instructions-Trace-with-GDB)
 - [Node Position Memo JA](Node-Position-Memo-JA)
 - [Refinements Spec](Refinements-Spec)
