@@ -5,12 +5,12 @@ Generally only bugfixes are allowed to backport.
 
 ## Overview
 
-There's two way to request backport.
+There's two way to request backport at 
 Backport ticket and backport custom field.
 
 ## Backport ticket
 
-Create ticket to requst backport on a backport tracker.
+Create ticket to requst backport on https://bugs.ruby-lang.org/projects/ruby-master/issues.
 
 ## Where
 
