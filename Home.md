@@ -35,7 +35,7 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 * [Release Engineering](Release-Engineering)
 * [How To Release JA](How-To-Release-JA) (Japanese)
 
-# Developer Meetings
+## Developer Meetings
 
 Realtime Meetings are run according to the [Developers Meeting Realtime Guidelines](https://github.com/ruby/dev-meeting-log#developers-meeting-guidelines)
 
