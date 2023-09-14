@@ -47,7 +47,7 @@ chkbuild
 
 $ cd ~/chkbuild && git pull origin master
 
-$ DISABLE_S3_UPLOAD=1 nohup ruby start-rubyci >& rubyci_tmp.log
+$ DISABLE_S3_UPLOAD=1 nohup ruby start-rubyci >& /tmp/rubyci.log
 ```
 
 The program log is stored to the `~chkbuild/tmp/build/<date-time-directory>/log`.
