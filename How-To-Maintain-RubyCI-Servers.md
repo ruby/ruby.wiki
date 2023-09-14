@@ -2,7 +2,7 @@ This page is to explain how to maintain the servers running on [RubyCI](https://
 
 ## Technical architecture
 
-Each server listed in RubyCI runs [ruby/chkbuild](https://github.com/ruby/chkbuild) program `start-rubyci` regularly on cron by `chkbuild` user. The program is to build and test Rubies (ruby-master, and the latest 3 stable ruby-X.Y Rubies), then upload the result data to the AWS S3. The Ruby committers can log the servers in via SSH, and debug issues. 
+Each server listed in RubyCI runs [ruby/chkbuild](https://github.com/ruby/chkbuild) program `start-rubyci` regularly on cron by `chkbuild` user. The program is to build and test Rubies (ruby-master, and the last 3 stable ruby-X.Y Rubies), then upload the result data to the AWS S3. The Ruby committers can log the servers in via SSH, and debug issues. 
 
 ## Setup a new server
 
