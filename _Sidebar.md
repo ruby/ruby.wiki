@@ -18,6 +18,7 @@
 - [How To Backport](How-To-Backport)
 - [How To Manage Redmine](How-To-Manage-Redmine)
 - [How To Release JA](How-To-Release-JA)
+- [How To Maintain RubyCI Servers](How-To-Maintain-RubyCI-Servers)
 ### Technical Information
 - [Assumptions](Assumptions), [AssumptionsJA](AssumptionsJA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
