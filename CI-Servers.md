@@ -46,6 +46,8 @@ https://rubyci.org/
   * "s390x" (RHEL 7.1) is maintained by @ReiOdaira
   * "s390x" (Ubuntu) is maintained by @jaruga
 
+You can check [How To Maintain RubyCI Servers](How-To-Maintain-RubyCI-Servers) to know how to setup the servers.
+
 ## ci.rvm.jp
 
 This is yet another CI service to aim to produce the test result as quickly as possible, maintained by @ko1
