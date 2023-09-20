@@ -45,7 +45,13 @@ It's a good practice for you to run the `start-rubyci` manually to test it befor
 $ id -un
 chkbuild
 
-$ cd ~/chkbuild && git pull origin master
+$ cd ~/chkbuild
+
+$ git remote -v
+origin	https://github.com/ruby/chkbuild (fetch)
+origin	https://github.com/ruby/chkbuild (push)
+
+$ git pull origin master
 
 $ DISABLE_S3_UPLOAD=1 nohup ruby start-rubyci >& /tmp/rubyci.log
 ```
