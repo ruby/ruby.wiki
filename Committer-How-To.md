@@ -87,10 +87,11 @@ See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_r
   For committing, push to git@git.ruby-lang.org:ruby.git
 
     ```
-    $ git clone https://github.com/ruby/ruby
+    $ git clone https://github.com/ruby/ruby.git
     Cloning into 'ruby'...
     ...
     $ cd ruby
+    $ git config --global url.git@git.ruby-lang.org:ruby.git.pushinsteadof https://github.com/ruby/ruby.git
     $ git config --add remote.origin.fetch '+refs/notes/commits:refs/notes/commits'
     $ git fetch
     ..
