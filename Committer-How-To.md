@@ -87,7 +87,7 @@ See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_r
   For committing, push to git@git.ruby-lang.org:ruby.git
 
     ```
-    $ git clone --depth=1000 https://github.com/ruby/ruby # use a favorite depth
+    $ git clone https://github.com/ruby/ruby
     Cloning into 'ruby'...
     ...
     $ cd ruby
