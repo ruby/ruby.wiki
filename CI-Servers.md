@@ -36,7 +36,7 @@ https://rubyci.org/
 
 * Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
   * "Ubuntu arm neoverse" is maintained by @jaruga
-  * "Ubuntu armv7l eabihf" and "ArchLinux+clang" are maintained by @naruse
+  * "Ubuntu armv7l eabihf" is maintained by @naruse
   * "macOS" series is maintained by @hsbt and @ko1
   * "SPARC" series is supported by Fujitsu and is maintained by @mame
   * "WSL2" runs on Azure, and is maintained by @mame
