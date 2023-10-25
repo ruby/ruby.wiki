@@ -35,6 +35,7 @@ This is a curation site of test results of [chkbuild](https://github.com/ruby/ch
 https://rubyci.org/
 
 * Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
+  * "Ubuntu arm neoverse" is maintained by @jaruga
   * "Ubuntu armv7l eabihf" and "ArchLinux+clang" are maintained by @naruse
   * "macOS" series is maintained by @hsbt and @ko1
   * "SPARC" series is supported by Fujitsu and is maintained by @mame
