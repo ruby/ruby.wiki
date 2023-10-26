@@ -60,7 +60,7 @@ The program log is stored to the `~chkbuild/tmp/build/<date-time-directory>/log`
 
 If you see the following error in the `log` file, the error means the program `ruby start-rubyci` fails to upload the test result data to AWS S3 due to a lack of the AWS credential information. In this case, you may run with the `AWS_*` environment variables set in crontab or run with `DISABLE_S3_UPLOAD=1`.
 
-`~chkbuild/tmp/build/date-time-directory>/log`
+`~chkbuild/tmp/build/<date-time-directory>/log`
 ```
 ...
 == end2 # 2023-09-12T07:13:05-04:00
