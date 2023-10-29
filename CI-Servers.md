@@ -12,13 +12,27 @@ https://ci.appveyor.com/project/ruby/ruby
 
 * Executed for each commit and pull request
 
-## Travis
+## Travis CI
 
 CI for non-x86 CPU architectures
 
 https://www.travis-ci.com/github/ruby/ruby
 
 * Executed for each commit and pull request
+
+### How to react for Travis CI issues
+
+#### Infra issue
+
+If you see Travis CI infra issues, please consider the following options.
+* Check Travis CI Status page <https://www.traviscistatus.com/>.
+* Contact Jun Aruga via ruby-lang Slack or e-mail `jaruga _AT_ ruby-lang.org`.
+* Report on Travis community forum <https://travis-ci.community/>.
+* Contact Travis support via <https://support.travis-ci.com/> or e-mail `support _AT_ travis-ci.com`.
+
+#### Test failures
+
+The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neoverse/ppc64le/s390x servers. Try to reproduce on the servers. The `make -jN` used in Travis may cause Travis specific failures as `make -jN` is not used in RubyCI.
 
 ## Cirrus CI
 
