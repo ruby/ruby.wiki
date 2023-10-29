@@ -16,6 +16,8 @@ https://ci.appveyor.com/project/ruby/ruby
 
 CI for non-x86 CPU architectures
 
+We only manage [non-x86_64 free pipelines](https://docs.travis-ci.com/user/billing-overview/).
+
 https://www.travis-ci.com/github/ruby/ruby
 
 * Executed for each commit and pull request
