@@ -38,11 +38,13 @@ The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neov
 
 ## Cirrus CI
 
-CI for Arm CPU architectures.
+<s>CI for Arm CPU architectures.</s>
+
+Removed due to inconsistent infra issues. We use GitHub Actions `yjit-macos.yml` for Arm64 cases.
 
 https://cirrus-ci.com/github/ruby/ruby/master
 
-* Executed for each commit and pull request
+* <s>Executed for each commit and pull request</s>
 
 ## Ruby CI
 
