@@ -29,8 +29,9 @@ https://www.travis-ci.com/github/ruby/ruby
 If you see Travis CI infra issues, please consider the following options.
 * Check Travis CI Status page <https://www.traviscistatus.com/>.
 * Contact Jun Aruga via ruby-lang Slack or e-mail `jaruga _AT_ ruby-lang.org`.
-* Report on Travis community forum <https://travis-ci.community/>.
 * Contact Travis support via <https://support.travis-ci.com/> or e-mail `support _AT_ travis-ci.com`.
+  This is the most reliable way to fix the issues. Travis support responses quickly.
+* Report on Travis community forum <https://travis-ci.community/>.
 
 #### Test failures
 
