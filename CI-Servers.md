@@ -39,6 +39,12 @@ If you see Travis CI infra issues, please consider the following options.
 The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neoverse/ppc64le/s390x servers. Try to reproduce on the servers. The `make -jN` used in Travis may cause Travis specific failures as `make -jN` is not used in RubyCI.
 
 * Fix the issue.
+* Add `pend` for the failing test using `test-unit` as a workaround to avoid the new failures injected. See [this page](https://docs.travis-ci.com/user/environment-variables/#default-environment-variables) for Travis environment variables.
+  ```
+  if ENV['TRAVIS'] && ENV['TRAVIS_CPU_ARCH'] == 'ppc64le' # arm64/ppc64le/s390x
+    pend('something')
+  end
+  ```
 * Add the unstable job name to the `matrix - allow_failures`.
 
 ## Cirrus CI
