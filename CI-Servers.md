@@ -57,18 +57,23 @@ This is a curation site of test results of [chkbuild](https://github.com/ruby/ch
 
 https://rubyci.org/
 
-* Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
+Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
+
+* amd64 (x86_64)
+  * "ArchLinux+clang" is maintained by @naruse
+  * "macOS" series is maintained by @hsbt and @ko1
+  * "WSL2" runs on Azure, and is maintained by @mame
+  * "SPARC" series is supported by Fujitsu and is maintained by @mame
+* arm64 (aarch64), arm32
   * "Ubuntu arm neoverse" is maintained by @jaruga
   * "Ubuntu armv7l eabihf" is maintained by @naruse
-  * "macOS" series is maintained by @hsbt and @ko1
-  * "SPARC" series is supported by Fujitsu and is maintained by @mame
-  * "WSL2" runs on Azure, and is maintained by @mame
-  * "Raspbian" series is maintained by @znz
   * "Android" runs on [GitHub Actions](https://github.com/mame/rubyci-android), and is maintained by @mame
-  * "ArchLinux+clang" is maintained by @naruse
+  * "Raspbian" series is maintained by @znz
+* ppc64le
   * "ppc64le" (Ubuntu) is maintained by @jaruga
-  * "s390x" (RHEL 7.1) is maintained by @ReiOdaira
+* s390x
   * "s390x" (Ubuntu) is maintained by @jaruga
+  * "s390x" (RHEL 7.1) is maintained by @ReiOdaira
 
 You can check [How To Maintain RubyCI Servers](How-To-Maintain-RubyCI-Servers) to know how to setup the servers.
 
