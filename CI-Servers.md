@@ -31,11 +31,15 @@ If you see Travis CI infra issues, please consider the following options.
 * Contact Jun Aruga via ruby-lang Slack or e-mail `jaruga _AT_ ruby-lang.org`.
 * Contact Travis support via e-mail `support _AT_ travis-ci.com` or <https://support.travis-ci.com/>.
   This is the most reliable way to fix the issues. Travis support responses quickly.
-* Report on Travis community forum <https://travis-ci.community/>.
+* Add the unstable job name to the `matrix - allow_failures`. Ideally we want to remove the job name from the `allow_failures` to avoid unintentional new test failures.
+* Drop the unstable job name in the `matrix - include`, commenting it out.
 
 #### Test failures
 
 The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neoverse/ppc64le/s390x servers. Try to reproduce on the servers. The `make -jN` used in Travis may cause Travis specific failures as `make -jN` is not used in RubyCI.
+
+* Fix the issue.
+* Add the unstable job name to the `matrix - allow_failures`.
 
 ## Cirrus CI
 
