@@ -50,6 +50,6 @@ For past meetings please see the [Developers Meeting Archive](https://github.com
 * [continuous coverage](http://rubyci.org/coverage)
 
 ## Memorandum
-* [[Assumptions]], [Assumptions JA](Assumptions-JA) (Japanese)
+* [[Assumptions]], [AssumptionsJA](Assumptions-JA) (Japanese)
 * [Machine Instructions Trace With GDB](Machine-Instructions-Trace-With-GDB)
 * [Refinements Spec](Refinements-Spec)
