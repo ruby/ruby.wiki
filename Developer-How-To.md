@@ -23,8 +23,8 @@
   * ANSI C style for 1.9+
 * Standard
   * C99
-     * But limited to features that can be built on our Travis/AppVeyor/RubyCI. See https://bugs.ruby-lang.org/projects/ruby-trunk/wiki/C99 for details.
-  * See also: https://bugs.ruby-lang.org/projects/ruby-trunk/wiki/Assumptions
+     * But limited to features that can be built on our Travis/AppVeyor/RubyCI. See https://github.com/ruby/ruby/wiki/C99-Usage-Guidelines for details.
+  * See also: https://github.com/ruby/ruby/wiki/Assumptions
 * coding style for Ruby codes [ruby-dev:19388](http://blade.nagaokaut.ac.jp/cgi-bin/scat.rb/ruby/ruby-dev/19388)
   * Do not use TABs. 2 spaces.
   * RDoc should be written at last.
