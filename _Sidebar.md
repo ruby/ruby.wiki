@@ -20,7 +20,7 @@
 - [How To Release JA](How-To-Release-JA)
 - [How To Maintain RubyCI Servers](How-To-Maintain-RubyCI-Servers)
 ### Technical Information
-- [Assumptions](Assumptions), [Assumptions JA](Assumptions JA)
+- [Assumptions](Assumptions), [Assumptions JA](Assumptions-JA)
 - [C99 Usage Guidelines](C99-Usage-Guidelines)
 - [CI Servers](CI-Servers)
 - [Server Resources](Server-Resources)
