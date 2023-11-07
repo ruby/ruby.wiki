@@ -81,7 +81,7 @@ Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
 * ppc64le
   * "ppc64le" (Ubuntu) is supported by IBM and [Oregon State University (OSU) Open Source Lab (OSL) Power Development Hosting](https://osuosl.org/services/powerdev/) and maintained by @jaruga
 * s390x
-  * "s390x" (Ubuntu) is supported by IBM on [LinuxOne Community Cloud](https://developer.ibm.com/articles/get-started-with-ibm-linuxone/) or [Oregon State University (OSU) Open Source Lab (OSL) IBM-Z Development Hosting](https://osuosl.org/services/ibm-z/) (I am not sure about it), and maintained by @jaruga
+  * "s390x" (Ubuntu) is supported by IBM on [LinuxOne Community Cloud](https://developer.ibm.com/articles/get-started-with-ibm-linuxone/) or [Oregon State University (OSU) Open Source Lab (OSL) IBM-Z Development Hosting](https://osuosl.org/services/ibm-z/) (Jun is not sure about it), and maintained by @jaruga
   * "s390x" (RHEL 7.1) is maintained by @ReiOdaira
 
 You can check [How To Maintain RubyCI Servers](How-To-Maintain-RubyCI-Servers) to know how to setup the servers.
