@@ -40,12 +40,14 @@ The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neov
 
 If you see Travis CI test failures, please consider the following options.
 * Fix the issue.
-* Add `pend` for the failing test using `test-unit` as a workaround to avoid the new failures injected. See [this page](https://docs.travis-ci.com/user/environment-variables/#default-environment-variables) for Travis environment variables.
-  ```
-  if ENV['TRAVIS'] && ENV['TRAVIS_CPU_ARCH'] == 'ppc64le' # arm64/ppc64le/s390x
-    pend('something')
-  end
-  ```
+* Add `pend` for the failing test using `test-unit` as a workaround to avoid the new failures unintentionally are injected.
+  * Pend by `RUBY_PLATFORM =~ /<platform_keyowrd>/`. See [this example](https://github.com/ruby/rdoc/commit/42cdad1cf2961f5d60474bbbe149dcea09870492).
+  * Pend by [Travis environment variables](https://docs.travis-ci.com/user/environment-variables/#default-environment-variables) `ENV['TRAVIS']` and `ENV['TRAVIS_CPU_ARCH']`.
+    ```
+    if ENV['TRAVIS'] && ENV['TRAVIS_CPU_ARCH'] == 'ppc64le' # arm64/ppc64le/s390x
+      pend('something')
+    end
+    ```
 * Add the unstable job name to the `matrix - allow_failures`.
 
 ## Cirrus CI
