@@ -50,6 +50,12 @@ If you see Travis CI test failures, please consider the following options.
     ```
 * Add the unstable job name to the `matrix - allow_failures`.
 
+### Log of credits
+
+We need to ask Travis CI support to add the credits regularly to run Travis CI. Below are the history.
+
+* 2023/05/22: 25K credits were added.
+
 ## Cirrus CI
 
 <s>CI for Arm CPU architectures.</s>
