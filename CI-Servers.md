@@ -54,6 +54,7 @@ If you see Travis CI test failures, please consider the following options.
 
 We need to ask Travis CI support to add the credits regularly to run Travis CI. Below are the history.
 
+* 2023/11/10: Remaining credits: 19440 after running 3 jobs around for 4 months. That means we used around 463 credits per month per job.
 * 2023/05/22: 25K credits were added.
 
 ## Cirrus CI
