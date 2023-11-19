@@ -61,7 +61,7 @@ Or, use [mrkn/vim-cruby](https://github.com/mrkn/vim-cruby).
 * (gperf - for generating lex.c)
 * ruby  - Ruby 2.3+ is prerequisite in order to build Ruby from the repository.
 
-Note that on cross compiling BASERUBY should be the same version of the building ruby.Even if BASERUBY is the same version but can't build because of platform dependency, it is a bug and please report it.
+Note that on cross compiling BASERUBY should be the same version of the building ruby. Even if BASERUBY is the same version but can't build because of platform dependency, it is a bug and please report it.
 
 If you use Debian, you can do this to install all necessary dependencies:
 
