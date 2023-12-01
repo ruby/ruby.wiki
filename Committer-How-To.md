@@ -16,7 +16,7 @@
 
 It is recommended that the proposer gets a rough consensus of committers who are working in the area which you will work in. After you become a committer, these committers should review your commit, and the proposer must mentor you.
 
-After the approval, Send a mail with the following information to &lt;cvs-admin AT ruby-lang.org&gt;.
+After the approval, Send an email with the following information to `cvs-admin@ruby-lang.org`.
 
 ### Required
 
