@@ -14,7 +14,7 @@
 2. You need to reply the ticket that you want to be a committer.
 3. Matz replies to the ticket with his approval.
 
-It is recommended that the proposer gets a rough consensus of committers who are working in the area which you will work in. After you become a committer, these committers will review your commit, and the proposer must mentor you.
+It is recommended that the proposer gets a rough consensus of committers who are working in the area which you will work in. After you become a committer, these committers should review your commit, and the proposer must mentor you.
 
 After the approval, Send a mail with the following information to &lt;cvs-admin AT ruby-lang.org&gt;.
 
