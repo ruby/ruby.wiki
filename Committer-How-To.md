@@ -14,11 +14,11 @@
 2. You need to reply the ticket that you want to be a committer.
 3. Matz replies to the ticket with his approval.
 
-(It is recommended that the proposer get a rough consensus of committers who are working in the area which you will work in. With the consensus committers will review your commit and help if you wonder something after you become a committer)
+It is recommended that the proposer gets a rough consensus of committers who are working in the area which you will work in. After you become a committer, these committers will review your commit, and the proposer must mentor you.
 
 After the approval, Send a mail with the following information to &lt;cvs-admin AT ruby-lang.org&gt;.
 
-required:
+### Required
 
 * Account name you want to use for ruby-lang.org. This is for Key of [`config/email.yml`](https://github.com/ruby/git.ruby-lang.org/blob/master/config/email.yml) to be used by [the authorization on pre-receive hook](https://github.com/ruby/git.ruby-lang.org/blob/master/bin/check-email-and-refname.rb)
 * Create the pull-request to add your account name and e-mail address for https://github.com/ruby/git.ruby-lang.org/blob/master/config/email.yml
@@ -27,7 +27,7 @@ required:
   * Please fill the account name of first section like `"SVN_ACCOUNT_NAME=hsbt"`.
 * If you don't use GitHub, please send your public key and email address to `cvs-admin@ruby-lang.org`
 
-optional:
+### Optional
 
 * GitHub Account name
 * Redmine(bugs.ruby-lang.org) Account name or e-mail address.
