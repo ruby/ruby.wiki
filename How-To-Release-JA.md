@@ -228,26 +228,39 @@ EOL
 
 1. 新ブランチを作る（作らないとパッチレベルを変えられない）
 2. 事前に、version.hのRUBY_PATCHLEVELを0に変える。**コミットを忘れずに。**
-3. merger.rbでのタグ打ちの際は、「2.2.0」などという引数を付加する。この際、RUBY\_PATCHLEVELが0以外だとエラーになる。
-4. make-snapshotでできたパッケージ名およびパッケージ内のディレクトリが「ruby-2.2.0」などになる。
-   また、ruby -vが自動的に「ruby 2.2.0p0」などになる。
-  「ruby 2.2.0dev」とかのままなら、たぶん(2)ができてない。
-5. .travis.ymlに新ブランチを追加する
+3. merger.rbでのタグ打ちの際は、「3.3.0」などという引数を付加する。この際、RUBY\_PATCHLEVELが0以外だとエラーになる。
+4. この後は通常のリリース手順と同じ
+5. [GitHubのbranch protection ruleの追加](https://github.com/ruby/ruby/settings/branches
 6. matzにmasterバージョンアップの儀を催促する [include/ruby/version.hも変えてもらう](https://github.com/ruby/ruby/compare/316210b80bd0afff27be5925dbf5521982bebe93...903655ac7092143335b902a350ee90d5061ee532)
 7. [RedmineのBackport欄のデフォルト](https://bugs.ruby-lang.org/custom_fields/5/edit) に新バージョンを足す
 8. git.r-l.o<->GitHub双方向同期ブランチへの追加: https://github.com/ruby/ruby-commit-hook/commit/9f345412d4836e5e9c7998e89535908fc571d0ca
 
 ```
-% git co -b ruby_2_3 # from master branch
-% vi version.h # #define RUBY_PATCHLEVEL 0
-% git commit
-% merger.rb tag 2.3.0
-% ./autogen.sh
-% mkdir ~/obj/ruby_2_3
-% ../../src/ruby_2_3/configure --disable-install-doc --enable-shared --with-opt-dir=/usr/local --prefix=/home/naruse/local/ruby_2_3
-% make Makefile;make Makefile&&make -j8 install-nodoc
-% rm tmp/ruby-*;make dist RELNAME=2.3.0
-%  for file in `ls tmp`; do
- aws --profile ruby s3 cp tmp/$file s3://ftp.r-l.o/pub/ruby/2.6/$file
-done
+git br ruby_3_3
+git worktree add ../ruby_3_3
+cd ../ruby_3_3
+vim version.h
+git push git.ruby-lang.org HEAD
+# GitHubにbranch protectionを追加 https://github.com/ruby/ruby/settings/branches
+merger tag 3.3.0
+(cd ~/work/ruby-actions;git pull --progress --rebase&&tool/trigger-draft-release.sh v3_3_0)
+cd ~/work/[www.ruby-lang.org](http://www.ruby-lang.org/)
+pull --rebase
+~/work/ruby/tool/format-release . 3.3.0 ~/work/ruby|git apply
+~/bin/ruby-release
+tool/release.sh 3.3.0
+```
+
+```
+# 不幸にもブランチを作り直す場合
+cd ~/work/ruby
+git pull --rebase
+git worktree remove ruby_3_3
+git br -D ruby_3_3
+git br ruby_3_3
+git worktree add ../ruby_3_3
+cd ../ruby_3_3
+vim version.h
+merger removetag 3.3.0 ; merger tag 3.3.0
+git push -f git.ruby-lang.org ruby_3_3
 ```
