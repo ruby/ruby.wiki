@@ -197,7 +197,7 @@ ruby master-src-dir/tool/merger.rb teenyup
     * `tool/snapshot/update_index.rb` の `DIRS` (これは preview リリースの時点で必要)
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
-* https://bugs.ruby-lang.org/projects/ruby/wiki/ReleaseEngineering
+* https://github.com/ruby/ruby/wiki/Release-Engineering
 * 管理の カスタムフィールド » チケット » Backport の更新
 
 EOL
