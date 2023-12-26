@@ -208,7 +208,7 @@ EOL
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
 * <s>https://github.com/ruby/chkbuild の OldestMaintainedRelease</s> (https://cache.ruby-lang.org/pub/misc/ci_versions/cruby.json からとるようになったので不要)
-* https://bugs.ruby-lang.org/projects/ruby/wiki/ReleaseEngineering
+* https://github.com/ruby/ruby/wiki/Release-Engineering
 * 管理の カスタムフィールド » チケット » Backport の更新
 
 
