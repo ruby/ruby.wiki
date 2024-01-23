@@ -6,8 +6,26 @@
 
 * Status: developing
 * release manager: naruse
+* ABI Version: 3.4.0
+* [Release Engineering 3.4](Release-Engineering-3.4)
+
+### ruby\_3\_3
+
+* Status: maintained
+* release manager: naruse
+* ABI Version: 3.3.0
+* [Release Engineering 3.3](Release-Engineering-3.3)
+* Normal maintenance: will finish on 2026-03-31
+* Security maintenance: will finish on 2027-03-31
+
+### ruby\_3\_2
+
+* Status: maintained
+* release manager: nagachika
 * ABI Version: 3.2.0
 * [Release Engineering 3.2](Release-Engineering-3.2)
+* Normal maintenance: will finish on 2025-03-31
+* Security maintenance: will finish on 2026-03-31
 
 ### ruby\_3\_1
 
@@ -15,24 +33,27 @@
 * release manager: nagachika
 * ABI Version: 3.1.0
 * [Release Engineering 3.1](Release-Engineering-3.1)
+* Normal maintenance: will finish on 2024-03-31
+* Security maintenance: will finish on 2025-03-31
 
 ### ruby\_3\_0
 
-* Status: maintained
+* Status: EOL
 * release manager: usa
 * ABI Version: 3.0.0
 * [Release Engineering 3.0](Release-Engineering-3.0)
-* Normal maintenance: will finish on 2023-03-31
+* Normal maintenance: finished on 2023-03-31
+* Security maintenance: will finish on 2024-03-31
 
 
 ### ruby\_2\_7
 
-* Status: maintained (security only)
+* Status: EOL
 * release manager: usa
 * ABI Version: 2.7.0
 * [Release Engineering 2.7](Release-Engineering-2.7)
 * Normal maintenance: finished on 2022-03-31
-* Security maintenance: will finish on 2023-03-31
+* Security maintenance: finished on 2023-03-31
 
 ### ruby\_2\_6
 
