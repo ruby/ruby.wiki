@@ -12,10 +12,6 @@ Backport ticket and backport custom field.
 
 Create a ticket to request backport on https://bugs.ruby-lang.org/projects/ruby-master/issues.
 
-## Where
-
-* project:ruby-master
-
 ## Ticket
 
 ### Simple backport request
