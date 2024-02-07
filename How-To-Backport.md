@@ -16,7 +16,6 @@ This document is written for branch maintainers. If you are not a branch maintai
 * The use of backport field is still under development. The meaning and related operations of them may change without notice. People shouldn't touch this field unless they really understand the current operation.
 * The comma-separated list of version and status which matches `/\A(?<branch>\d\.\d(\.0)?: (UNKNOWN|REQUIRED|DONE|DONTNEED|WONTFIX))(, \g<branch>)*\z/`
 * (Administrators can check the regexp at https://bugs.ruby-lang.org/custom_fields/5/edit)
-* Use tool/[redmine-backporter.rb](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/entry/tool/redmine-backporter.rb).
 
 ### statuses
 * UNKNOWN: Whether it should be backported or not is UNKNOWN. The ticket will be checked and changed by the branch maintainer in the future.
