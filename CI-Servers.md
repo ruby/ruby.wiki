@@ -69,7 +69,7 @@ https://cirrus-ci.com/github/ruby/ruby/master
 
 ## Launchable CI
 
-<s>A test failure analysis tool triggered by pull-requests and pushes.</s>
+A test failure analysis tool triggered by pull-requests and pushes.
 
 ### How to create your account to run Launchable on your forked repository
 
