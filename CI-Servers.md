@@ -84,8 +84,9 @@ A test failure analysis tool triggered by pull-requests and pushes.
 
 ### References
 
-* https://app.launchableinc.com/organizations/ruby/workspaces/ruby/data/test-sessions
-* https://app.launchableinc.com/organizations/ruby/workspaces/ruby/insights/unhealthy-tests
+* Launchable Docs: https://www.launchableinc.com/docs/
+* Test Sessions: https://app.launchableinc.com/organizations/ruby/workspaces/ruby/data/test-sessions
+* Unhealthy Tests: https://app.launchableinc.com/organizations/ruby/workspaces/ruby/insights/unhealthy-tests - [the document](https://www.launchableinc.com/docs/features/unhealthy-tests/)
 
 ## Ruby CI
 
