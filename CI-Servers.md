@@ -85,7 +85,7 @@ A test failure analysis tool triggered by pull-requests and pushes.
 ### References
 
 * https://app.launchableinc.com/organizations/ruby/workspaces/ruby/data/test-sessions
-* Launchable Ruby issue ticket: https://bugs.ruby-lang.org/issues/20254
+* https://app.launchableinc.com/organizations/ruby/workspaces/ruby/insights/unhealthy-tests
 
 ## Ruby CI
 
