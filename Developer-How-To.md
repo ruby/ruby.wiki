@@ -341,6 +341,8 @@ You can define breakpoints in <kbd>$(srcdir)/breakpoints.gdb</kbd>.</dd>
 
 ## Make variables
 
+Some variables you may want to set to customize behaviors.
+
 ### For tests
 
 <dl>
