@@ -339,6 +339,26 @@ You can define breakpoints in <kbd>$(srcdir)/breakpoints.gdb</kbd>.</dd>
 <dt>help</dt>
 <dd>prints a summary of make targets</dd></dl>
 
+## Make variables
+
+### For tests
+
+<dl>
+<dt><code>RUBY_TESTOPTS</code></dt>
+<dd>
+the default value of <code>TESTOPTS</code>.
+This is intentionally kept unset, so that you can pass as the environment variable.
+</dd>
+<dt><code>RUN_OPT</code></dt>
+<dd>used to run built ruby in test processes.</p>
+This is defaulted to <kbd>--disable=gems</kbd> in common.mk, you have to pass in the command line.
+</dd>
+<dt><code>TESTOPTS</code></dt>
+<dd>used to run various tests.</p>
+This is defaulted to <code>RUBY_TESTOPTS</code>.
+</dd>
+</dl>
+
 ## How to write a benchmark
 
 1. Put your code into <kbd>$(srcdir)/benchmark</kbd>.
