@@ -25,6 +25,7 @@ After the approval, Send an email with the following information to `cvs-admin@r
   * We will invite this address for our private Slack workspace. If you want to use the different address, please share it.
 * Create the pull-request to add your SSH public key to https://github.com/ruby/git.ruby-lang.org/blob/master/recipes/files/var/git/.ssh/authorized_keys
   * Please fill the account name of first section like `"SVN_ACCOUNT_NAME=hsbt"`.
+* e-mail address for our private Slack workspace.
 * If you don't use GitHub, please send your public key and email address to `cvs-admin@ruby-lang.org`
 
 ### Optional
@@ -32,7 +33,6 @@ After the approval, Send an email with the following information to `cvs-admin@r
 * GitHub Account name
 * Redmine(bugs.ruby-lang.org) Account name or e-mail address.
   * We strongly recommend to sign up to the Redmine with your mail address because Redmine is our canonical discussion place
-* e-mail address for our private Slack workspace.
 * If you want to use `ruby-lang.org` domain for e-mail address like `foo@ruby-lang.org. Where to forward your mail from <var>your-account</var>@ruby-lang.org
 * We provide the free account of 1password for Ruby Core team. Please share your email address for this if you want to use it.
 * Subscribe to [ruby-core](https://ml.ruby-lang.org/mailman3/postorius/lists/ruby-core.ml.ruby-lang.org/) for discussioning feature/bugfix of Ruby.
