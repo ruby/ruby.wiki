@@ -10,7 +10,7 @@
 * [Fedora](https://bugzilla.redhat.com/bugzilla/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=MODIFIED&short_desc_type=allwordssubstr&short_desc=ruby&long_desc_type=allwordssubstr&long_desc=)
 * [MacPorts](http://trac.macports.org/query?status=assigned&status=new&status=reopened&order=priority&port=~ruby&col=id&col=summary&col=port&col=status&col=owner&col=type&col=priority&col=milestone)
 
-## coding style
+## Coding style
 
 * indent
   * 4 for C
@@ -51,9 +51,9 @@ autocmd BufRead */ruby/*.c   setlocal cinoptions=:2,=2,l1
 
 Or, use [mrkn/vim-cruby](https://github.com/mrkn/vim-cruby).
 
-## how to build
+## How to build
 
-### prerequisite
+### Prerequisite
 
 * C compiler
 * autoconf (2.67 or later, without VC++ environment)
