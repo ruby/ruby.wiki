@@ -17,7 +17,7 @@ This document is written for branch maintainers. If you are not a branch maintai
 * The comma-separated list of version and status which matches `/\A(?<branch>\d\.\d(\.0)?: (UNKNOWN|REQUIRED|DONE|DONTNEED|WONTFIX))(, \g<branch>)*\z/`
 * (Administrators can check the regexp at https://bugs.ruby-lang.org/custom_fields/5/edit)
 
-### statuses
+### Statuses
 * UNKNOWN: Whether it should be backported or not is UNKNOWN. The ticket will be checked and changed by the branch maintainer in the future.
 * REQUIRED: commits related the ticket should be backported. (though the branch maintainer may reject the backport)
 * DONE: already backported to the branch.
