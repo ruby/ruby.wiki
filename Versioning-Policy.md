@@ -1,4 +1,4 @@
-### since release of 2.1.0(includes 2.1.0)
+### since release of 2.1.0 (includes 2.1.0)
 
  Format: X.Y.Z
  X: major version; increased when incompatible change which can’t be released in MINOR
