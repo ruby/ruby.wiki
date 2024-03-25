@@ -21,7 +21,7 @@ Steps to follow
 * Create a Feature Request on http://bugs.ruby-lang.org and follow through
   * Open one issue per feature request!
 
-# Making a good sections
+# Making good sections
 
 Good sections help us to understand your proposal.
 
