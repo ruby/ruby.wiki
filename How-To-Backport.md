@@ -7,7 +7,6 @@ This document is written for branch maintainers. If you are not a branch maintai
 * use tool/[merger.rb](https://git.ruby-lang.org/ruby.git/tree/tool/merger.rb).
   * tool/merger.rb deadbeaf (merge Git revision deadbeaf)
   * tool/merger.rb deadbeaf,aaaaaaaa (merge deadbeaf and bbbbbbbb)
-  * tool/merger.rb 12345 (merge SVN revision r12345)
   * tool/merger.rb --ticket=7654 deadbeaf (merge deadbeaf and include commit log the reference to Backport ticket #7654. Note that --ticket option and its argument must be delimited by '=')
 
 ## Backport Field
