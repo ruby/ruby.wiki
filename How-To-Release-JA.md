@@ -9,7 +9,7 @@
 ちなみにバックポートの方法は
 
 ```sh
-ruby ruby/tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
+ruby ruby-master/tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
 ```
 である。チケットの番号、リビジョン番号は数字のみで。
 
@@ -18,7 +18,7 @@ ruby ruby/tool/merger.rb --ticket=バックポートチケットの番号 リビ
 バックポート元がない修正の場合は手動でコミットすることになるが、コミットの前に
 
 ```sh
-ruby ruby/tool/merger.rb revisionup
+ruby ruby-master/tool/merger.rb revisionup
 ```
 を忘れずに。適切に`version.h`を更新してくれる。
 
@@ -44,14 +44,14 @@ RubySpecのバグとかもたまにあるので、見つけたら報告して直
 タグの打ち方は、
 
 ```sh
-ruby ruby/tool/merger.rb tag
+ruby ruby-master/tool/merger.rb tag
 ```
 である。
 
 previewやrcの場合は、
 
 ```sh
-ruby ruby/tool/merger.rb tag 2.5.0-rc1
+ruby ruby-master/tool/merger.rb tag 2.5.0-rc1
 ```
 
 などと、明確に対象を引数として指定する必要がある。
@@ -61,7 +61,7 @@ ruby ruby/tool/merger.rb tag 2.5.0-rc1
 ミスが発覚したなど、なんらかの理由でタグを消す場合は、以下のようにする。
 
 ```sh
-ruby ruby/tool/merger.rb removetag 2.5.0-rc1
+ruby ruby-master/tool/merger.rb removetag 2.5.0-rc1
 ```
 
 ### 4. GitHub Actions でパッケージを作る。
@@ -168,7 +168,7 @@ rubyspec はバージョン番号でテストを分岐することがよくあ�
 仕様の変化するような変更はしないというのが基本方針だが rubyspec は仕様というより不具合もそのまま再現したテストが良く書かれる。
 
 ``` 
-ruby ruby/tool/merger.rb teenyup
+ruby ruby-master/tool/merger.rb teenyup
 ``` 
 
 ### 11. これですべき作業は全てである。お疲れ様でした。
