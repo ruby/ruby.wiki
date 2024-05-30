@@ -150,10 +150,8 @@ staging環境へのdeployは、masterにマージすると自動で反映され�
 
 無事にmasterにマージされたら(または自分でマージしたら)、以下の手順でデプロイする。
 
-1. `https://github.com/ruby/www.ruby-lang.org` のmasterにマージされた時点で GitHub Actions でテストビルドが行われる。
-2. GitHub Actions のテストビルドが成功すれば、今度は[staging環境](https://staging-www-ruby-lang.herokuapp.com/)向けのビルドおよびデプロイが行われる。
-3. [staging環境](https://staging-www-ruby-lang.herokuapp.com/)でチェックが完了したら、[Heroku](https://dashboard.heroku.com/pipelines/e4ee0cc1-7731-4df0-ba2f-c6cc4c668633)のpromoteボタンを押すか、またはSlackの適切なチャンネルで `/h promote www-ruby-lang to production` と叫ぶと、ほぼ即座に本番環境に反映される。
-4. ただし、本番環境サイトのコンテンツはfastlyでキャッシュされているので、これだけではユーザーには更新内容が見えない。
+1. `https://github.com/ruby/www.ruby-lang.org` のmasterにマージされた時点で GitHub Pages にデプロイされる。
+2. ただし、本番環境サイトのコンテンツはfastlyでキャッシュされているので、これだけではユーザーには更新内容が見えない。
    よって、[Fastly](https://www.fastly.com/)にログインして、上部からconfigure → Serviceからw.r-l.o → Purge → Purge Allを押してキャッシュをパージするか、Slackの適切なチャンネルで `@ruboty fastly purge all www` と叫ぶ。
 
 ### 8. アナウンス文面を適当に書いてruby-listとruby-talkに投げる
