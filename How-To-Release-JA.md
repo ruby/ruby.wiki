@@ -6,7 +6,7 @@
 
 ### 1. 日々淡々とバックポートを行う。
 
-ちなみにバックポートの方法は
+バックポートの方法は
 
 ```sh
 ruby ruby-master/tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
@@ -30,6 +30,9 @@ ruby ruby-master/tool/merger.rb revisionup
 [リビジョンのページ](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/53101) からチケットを紐付けることが出来る。
 
 **なお、セキュリティissueについては別途取り扱われているので、非公開ドキュメントに記載してある「対応手順」を確認すること**
+
+バックポートが必要なチケットの一覧は `tool/redmine-backporter.rb` で `ls` を実行すると確認できる。
+このコマンドで `show チケット番号` をした後 `backport` をすると merger.rb コマンドが出力でき、`done` でバックポートステータスを更新できる。
 
 ### 2. じっと[RubyCI](http://rubyci.org/)を眺め続ける。
 
