@@ -110,6 +110,14 @@ Amazon S3の `s3://ftp.r-l.o` の `pub/ruby/X.X/` 以下にパッケージファ
 
 [tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。
 
+アップロード直後、何故かFastlyのネガティブキャッシュが効いていてダウンロードできないことが多いので、実際のURLでダウンロードできなかったらSlack上で以下のようにキャッシュをパージする。
+
+```
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.gz
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.xz
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.zip
+```
+
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
 #### 7.1 リリースアナウンスを書く
