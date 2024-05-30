@@ -148,11 +148,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run
 staging環境へのdeployは、masterにマージすると自動で反映されるのだが、`git push staging HEAD:master` などとすればよい。
 
 
-無事にmasterにマージされたら(または自分でマージしたら)、以下の手順でデプロイする。
-
-1. `https://github.com/ruby/www.ruby-lang.org` のmasterにマージされた時点で GitHub Pages にデプロイされる。
-2. ただし、本番環境サイトのコンテンツはfastlyでキャッシュされているので、これだけではユーザーには更新内容が見えない。
-   よって、[Fastly](https://www.fastly.com/)にログインして、上部からconfigure → Serviceからw.r-l.o → Purge → Purge Allを押してキャッシュをパージするか、Slackの適切なチャンネルで `@ruboty fastly purge all www` と叫ぶ。
+無事にmasterにマージされたら(または自分でマージしたら)、GitHub Actionsによって GitHub Pages にデプロイされる。
 
 ### 8. アナウンス文面を適当に書いてruby-listとruby-talkに投げる
 
