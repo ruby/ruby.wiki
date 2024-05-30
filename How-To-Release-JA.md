@@ -69,7 +69,7 @@ ruby ruby-master/tool/merger.rb removetag 2.5.0-rc1
 以下のどれかの方法でスタートする。
 
 a. <https://github.com/ruby/actions/actions/workflows/draft-release.yml>
-で「This workflow has a workflow_dispatch event trigger.」の横の「Run workflow」でバージョンを指定して Run workflow する。
+で「This workflow has a workflow_dispatch event trigger.」の横の「Run workflow」で「Packaging target version」にバージョン (タグ名vX_Y_ZではなくX.Y.Z) を指定して Run workflow する。
 
 b. https://github.com/ruby/actions の `tool/trigger-draft-release.sh` をタグを引数にして実行する。 
 
