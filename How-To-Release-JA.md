@@ -135,6 +135,7 @@ tool/release.sh 3.0.0
 このとき、[tool/format-release](https://github.com/ruby/ruby/blob/master/tool/format-release)を用いてパッチを作成し、 `git apply release.patch` で反映してもよい。
 
 ```
+gem install diffy
 tool/format-release ../www.ruby-lang.org 3.0.0 .
 ```
 
