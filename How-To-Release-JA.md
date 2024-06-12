@@ -108,7 +108,7 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 
 Amazon S3の `s3://ftp.r-l.o` の `pub/ruby/X.X/` 以下にパッケージファイルをアップロードすると s3 並びに CDN 経由で公開される。
 
-[tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userとそのcredentialを作成、共有してもらい、`aws configure --profile ruby` しておく。
+[tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userの作成とそのcredentialの共有をしてもらい、`aws configure --profile ruby` しておく。
 
 ```
 tool/release.sh 3.0.0
