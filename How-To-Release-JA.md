@@ -134,6 +134,10 @@ tool/release.sh 3.0.0
 なおURLは `https://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.3.拡張子` になる。
 このとき、[tool/format-release](https://github.com/ruby/ruby/blob/master/tool/format-release)を用いてパッチを作成し、 `git apply release.patch` で反映してもよい。
 
+```
+tool/format-release ../www.ruby-lang.org 3.0.0 .
+```
+
 文面はmarkdownで書いて、`https://github.com/ruby/www.ruby-lang.org` をforkしてpull reqするのが正規の手順である。
 なお、dateメタフィールドに未来の日時を入れると jekyll の都合でデプロイに失敗する。いろいろ言いたいことはあるが、ぐっとこらえて、pull reqがマージされるであろう時刻(=stagingに記事が掲載される時刻)より前の時刻を推定して記載しておくこと。
 `_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように。これを忘れるとダウンロードページが更新されない。
