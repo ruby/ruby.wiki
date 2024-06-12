@@ -108,7 +108,11 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 
 Amazon S3の `s3://ftp.r-l.o` の `pub/ruby/X.X/` 以下にパッケージファイルをアップロードすると s3 並びに CDN 経由で公開される。
 
-[tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。
+[tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、@hsbt に連絡してcredentialを作成、共有してもらう。
+
+```
+tool/release.sh 3.0.0
+```
 
 アップロード直後、何故かFastlyのネガティブキャッシュが効いていてダウンロードできないことが多いので、実際のURLでダウンロードできなかったらSlack上で以下のようにキャッシュをパージする。
 
