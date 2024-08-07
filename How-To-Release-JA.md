@@ -1,8 +1,6 @@
-リリース作業手順
-================
+# リリース作業手順
 
-メンテナンスブランチの場合
---------------------------
+## メンテナンスブランチの場合
 
 ### 1. 日々淡々とバックポートを行う。
 
@@ -69,7 +67,9 @@ ruby ruby-master/tool/merger.rb removetag 2.5.0-rc1
 
 ### 4. GitHub Actions でパッケージを作る。
 
-以下のどれかの方法でスタートする。
+`ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` レポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
+
+もし、何かしらの事象が発生し起動しない場合は、以下のどれかの方法でスタートする。
 
 a. <https://github.com/ruby/actions/actions/workflows/draft-release.yml>
 で「This workflow has a workflow_dispatch event trigger.」の横の「Run workflow」で「Packaging target version」にバージョン (タグ名vX_Y_ZではなくX.Y.Z) を指定して Run workflow する。
@@ -91,36 +91,58 @@ Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパ�
 
 何か問題があれば https://github.com/ruby/actions/actions?workflow=Make+draft+release+package からログを見て修正する。
 
+draft-release workflow によるテストが全て完了した場合 https://github.com/ruby/www.ruby-lang.org/pull/3342 のように 7. で必要となるリリースアナウンスの雛形が作成される。
+
 ### 5. できたパッケージをテストする
 
 RubyCIで緑だから、といって油断はできないので、ちゃんとパッケージ自体をテストする必要がある。
 また、なるべく多様な環境で確認することが望ましい。
 特にRails使いに確認してもらうと安心度がぐっと上がる。
 
-テストに際しては、configure時に `--with-baseruby=noruby` などとして、rubyがない環境でビルドできることも確認すること
+テストに際しては、configure時に `--with-baseruby=noruby` などとして、rubyがない環境でビルドできることも確認すること。
 
 ### 6. もう大丈夫かなーと思ったらリリースする。
 
 テスト配布をしていたならばそれをちゃんと削除して、その上でリリースを行うことになる。
-なお、マズった、と思ったら、3.で打ったタグを削除(3.を参照)して1.に戻る。
+なお、マズった、と思ったら、3.で打ったタグを削除(3.を参照)して1.に戻る。その際、 https://github.com/ruby/www.ruby-lang.org/ に自動作成された pull request は閉じておくことが望ましい。
 
 リリースとは要するに公開ディレクトリにパッケージファイルを置くことである。
 
-Amazon S3の `s3://ftp.r-l.o` の `pub/ruby/X.X/` 以下にパッケージファイルをアップロードすると s3 並びに CDN 経由で公開される。
+https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch をリリース対象の Ruby のバージョンを入力して実行する。
 
-[tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userの作成とそのcredentialの共有をしてもらい、`aws configure --profile ruby` しておく。
+このワークフローによって、以下の作業が全て実行される。
+
+* Amazon S3の `s3://ftp.r-l.o` の tmp 配下にある draft パッケージファイルが `pub/ruby/X.X/` に移動され、CDN 経由で公開される。
+ * もし実行されない場合は [tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userの作成とそのcredentialの共有をしてもらい、`aws configure --profile ruby` しておく。
 
 ```
 tool/release.sh 3.0.0
 ```
 
-アップロード直後、何故かFastlyのネガティブキャッシュが効いていてダウンロードできないことが多いので、実際のURLでダウンロードできなかったらSlack上で以下のようにキャッシュをパージする。
+* Fastlyのネガティブキャッシュのパージが実行される。
+  * 実行されない場合はSlack上で以下のようにキャッシュをパージする。
 
 ```
 @ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.gz
 @ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.xz
 @ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.zip
 ```
+
+* changelog として `tool/gen-github-release.rb` が実行され、GitHub の `ruby/ruby` の Releases に作成される
+  * うまく動かない場合は環境変数 `GITHUB_TOKEN` に `ruby/ruby` のリポジトリの Contents scope に read/write 権限を持つ credential を設定して以下のコマンドを実行する。3.2.1 リリースの時の実行例は以下の通り。
+
+```
+$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 # 出力確認
+$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
+```
+* https://cache.ruby-lang.org/pub/ruby/index.txt の更新
+  * うまく動かない場合は https://github.com/ruby/actions/actions/workflows/update_index.yml を workflow dispatch から実行するか、cron で毎時実行されるのを待つ
+* https://github.com/akr/all-ruby への新規定義ファイルの追加
+* https://github.com/rbenv/ruby-build への新規定義ファイルの追加
+* https://github.com/ruby/docker-images への新規イメージの作成
+* https://github.com/ruby/snap.ruby での新規パッケージの作成
+
+最後の4つについては、実行されない場合にリリース担当が再実行する必要はないので、担当である @hsbt に連絡しておく。
 
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
@@ -139,36 +161,15 @@ gem install diffy
 tool/format-release ../www.ruby-lang.org 3.0.0 .
 ```
 
-文面はmarkdownで書いて、`https://github.com/ruby/www.ruby-lang.org` をforkしてpull reqするのが正規の手順である。
+GitHub Actions によって、雛形が pull request としてすでに作成されているので、これを更新する。
+
 なお、dateメタフィールドに未来の日時を入れると jekyll の都合でデプロイに失敗する。いろいろ言いたいことはあるが、ぐっとこらえて、pull reqがマージされるであろう時刻(=stagingに記事が掲載される時刻)より前の時刻を推定して記載しておくこと。
 `_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように。これを忘れるとダウンロードページが更新されない。
 (`rake lint` などとの都合から、事実上日本時間午前9時以降でないとリリース出来ない)
 
-changelog については `tool/gen-github-release.rb` というものを用意している。環境変数 `GITHUB_TOKEN` に `ruby/ruby` のリポジトリの Contents scope に read/write 権限を持つ credential を設定して以下のコマンドを実行する。
-
-3.2.1 リリースの時の実行例:
-
-```
-$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1
-```
-
-で出力を確認して
-
-```
-$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run
-```
-
-で https://github.com/ruby/ruby/releases/tag/v3_2_1 が作成されるので、このリンクをリリースアナウンスに含めるとユーザーフレンドリーである。(うまく動かない時は @hsbt を呼ぶか、この作業はスキップする)
-
-#### 7.2 www.ruby-lang.orgに掲載する
-
-staging環境へのdeployは、masterにマージすると自動で反映されるのだが、`git push staging HEAD:master` などとすればよい。
-
 無事にmasterにマージされたら(または自分でマージしたら)、GitHub Actionsによって GitHub Pages にデプロイされる。
 
-### 8. もしあなたが業務として保守作業を行っているなら、報告書への記載を忘れずに :)
-
-### 9. バージョン番号の teeny を上げておく (optional)
+### 8. バージョン番号の teeny を上げておく (optional)
 
 rubyspec はバージョン番号でテストを分岐することがよくあるので、新たにバックポートをはじめる前に teeny を上げておこう。
 仕様の変化するような変更はしないというのが基本方針だが rubyspec は仕様というより不具合もそのまま再現したテストが良く書かれる。
@@ -181,7 +182,7 @@ ruby ruby-master/tool/merger.rb teenyup
 
 ### 10. これですべき作業は全てである。お疲れ様でした。
 
-後はTwitterでリリースした旨をつぶやいてRT数を稼ごう :)
+後はXでリリースした旨をつぶやいてRT数を稼ごう :)
 
 リリース後関連作業
 ------------------
@@ -190,11 +191,7 @@ ruby ruby-master/tool/merger.rb teenyup
 手を動かす人はリリースした人とは関係ないものも含まれます。
 
 * bump teeny version
-* https://github.com/akr/all-ruby
-* https://github.com/rbenv/ruby-build
-* https://github.com/ruby/ruby-docker-images
 * https://github.com/ruby/setup-ruby 
-* https://github.com/ruby/snap.ruby
 
 初回リリース(X.Y.0)の時
 
