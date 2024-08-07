@@ -137,7 +137,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 ```
 * https://cache.ruby-lang.org/pub/ruby/index.txt の更新
   * うまく動かない場合は https://github.com/ruby/actions/actions/workflows/update_index.yml を workflow dispatch から実行するか、cron で毎時実行されるのを待つ
-* https://github.com/akr/all-ruby への新規定義ファイルの追加
+* https://github.com/ruby/all-ruby への新規定義ファイルの追加
 * https://github.com/rbenv/ruby-build への新規定義ファイルの追加
 * https://github.com/ruby/docker-images への新規イメージの作成
 * https://github.com/ruby/snap.ruby での新規パッケージの作成
