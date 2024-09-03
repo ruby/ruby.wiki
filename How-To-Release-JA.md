@@ -52,24 +52,32 @@ ruby ruby-master/tool/merger.rb tag
 previewやrcの場合は、
 
 ```sh
-ruby ruby-master/tool/merger.rb tag 3.0.0-rc1
+ruby ruby-master/tool/merger.rb tag 3.4.0-rc1
 ```
 
 などと、明確に対象を引数として指定する必要がある。
 
 **できごころでpreview/rcをalphaやbetaにしないように。Gem::Versionの比較順はdev<preview<rcという順序を前提にしているため、devを指定しているgemがalphaだと壊れる**
 
-ミスが発覚したなど、なんらかの理由でタグを消す場合は、以下のようにする。
+<details>
+<summary>ミスが発覚したなど、なんらかの理由でタグを消す場合</summary>
+
+以下のようにする。
 
 ```sh
-ruby ruby-master/tool/merger.rb removetag 3.0.0-rc1
+ruby ruby-master/tool/merger.rb removetag 3.4.0-rc1
 ```
+
+</details>
 
 ### 4. GitHub Actions でパッケージを作る。
 
 `ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` レポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
 
-もし、何かしらの事象が発生し起動しない場合は、以下のどれかの方法でスタートする。
+<details>
+<summary>もし、何かしらの事象が発生し起動しない場合</summary>
+
+以下のどれかの方法でスタートする。
 
 a. <https://github.com/ruby/actions/actions/workflows/draft-release.yml>
 で「This workflow has a workflow_dispatch event trigger.」の横の「Run workflow」で「Packaging target version」にバージョン (タグ名vX_Y_ZではなくX.Y.Z) を指定して Run workflow する。
@@ -78,16 +86,18 @@ b. https://github.com/ruby/actions の `tool/trigger-draft-release.sh` をタグ
 
 ```
 git pull 
-./tool/trigger-draft-release.sh v3_0_0_rc1 
+./tool/trigger-draft-release.sh v3_4_0_rc1 
 ```
 
 c. webhook 経由で実行する。(hub コマンドを使っていて `~/.config/hub` から読めるなら `TOKEN` は省略可能)
 
  ``` 
- TOKEN=githubのoauthのrepo権限のあるtoken ./tool/trigger-snapshot.sh refs/tags/v3_0_0_rc1 
+ TOKEN=githubのoauthのrepo権限のあるtoken ./tool/trigger-snapshot.sh refs/tags/v3_4_0_rc1 
  ``` 
 
-Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパッケージがアップロードされているのを確認する。
+</details>
+
+Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパッケージがアップロードされているのを確認する。(例: `https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz`)
 
 何か問題があれば https://github.com/ruby/actions/actions?workflow=Make+draft+release+package からログを見て修正する。
 
@@ -102,7 +112,7 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 テストに際しては、configure時に `--with-baseruby=noruby` などとして、rubyがない環境でビルドできることも確認すること。
 
 ```
-wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.0.0-draft.tar.gz
+wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz
 ```
 
 ### 6. もう大丈夫かなーと思ったらリリースする。
@@ -114,7 +124,8 @@ wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.0.0-draft.tar.gz
 
 https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch をリリース対象の Ruby のバージョンを入力して実行する。
 
-このワークフローによって、以下の作業が全て実行される。
+<details>
+<summary>このワークフローによって実行される作業の詳細</summary>
 
 * Amazon S3の `s3://ftp.r-l.o` の tmp 配下にある draft パッケージファイルが `pub/ruby/X.X/` に移動され、CDN 経由で公開される。
  * もし実行されない場合は [tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userの作成とそのcredentialの共有をしてもらい、`aws configure --profile ruby` しておく。
@@ -148,12 +159,14 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 最後の4つについては、実行されない場合にリリース担当が再実行する必要はないので、担当である @hsbt に連絡しておく。
 
+</details>
+
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
-#### 7.1 リリースアナウンスを書く
+前のステップで実行したワークフローにより https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request が作られるので、GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行なった後、マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。
 
-とりあえず日英の2箇所を更新するのが自分の責任範囲だと思ってよい。最悪英語だけでもいいが。
-よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。
+<details>
+<summary>手動で作成する場合</summary>
 
 アナウンス文中にはダウンロードURLやハッシュ値を書くことになる。
 4.でコピペしておいた内容を転記するわけだが、パッケージのパスを有効なURLに書き換えるのを忘れないように。
@@ -171,7 +184,9 @@ GitHub Actions によって、雛形が pull request としてすでに作成さ
 `_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように。これを忘れるとダウンロードページが更新されない。
 (`rake lint` などとの都合から、事実上日本時間午前9時以降でないとリリース出来ない)
 
-無事にmasterにマージされたら(または自分でマージしたら)、GitHub Actionsによって GitHub Pages にデプロイされる。
+</details>
+
+masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
 ### 8. バージョン番号の teeny を上げておく (optional)
 
