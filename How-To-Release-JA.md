@@ -52,7 +52,7 @@ ruby ruby-master/tool/merger.rb tag
 previewやrcの場合は、
 
 ```sh
-ruby ruby-master/tool/merger.rb tag 2.5.0-rc1
+ruby ruby-master/tool/merger.rb tag 3.0.0-rc1
 ```
 
 などと、明確に対象を引数として指定する必要がある。
@@ -62,7 +62,7 @@ ruby ruby-master/tool/merger.rb tag 2.5.0-rc1
 ミスが発覚したなど、なんらかの理由でタグを消す場合は、以下のようにする。
 
 ```sh
-ruby ruby-master/tool/merger.rb removetag 2.5.0-rc1
+ruby ruby-master/tool/merger.rb removetag 3.0.0-rc1
 ```
 
 ### 4. GitHub Actions でパッケージを作る。
@@ -78,13 +78,13 @@ b. https://github.com/ruby/actions の `tool/trigger-draft-release.sh` をタグ
 
 ```
 git pull 
-./tool/trigger-draft-release.sh v2_5_0_rc1 
+./tool/trigger-draft-release.sh v3_0_0_rc1 
 ```
 
 c. webhook 経由で実行する。(hub コマンドを使っていて `~/.config/hub` から読めるなら `TOKEN` は省略可能)
 
  ``` 
- TOKEN=githubのoauthのrepo権限のあるtoken ./tool/trigger-snapshot.sh refs/tags/v2_5_0_rc1 
+ TOKEN=githubのoauthのrepo権限のあるtoken ./tool/trigger-snapshot.sh refs/tags/v3_0_0_rc1 
  ``` 
 
 Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパッケージがアップロードされているのを確認する。
@@ -100,6 +100,10 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 特にRails使いに確認してもらうと安心度がぐっと上がる。
 
 テストに際しては、configure時に `--with-baseruby=noruby` などとして、rubyがない環境でビルドできることも確認すること。
+
+```
+wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.0.0-draft.tar.gz
+```
 
 ### 6. もう大丈夫かなーと思ったらリリースする。
 
