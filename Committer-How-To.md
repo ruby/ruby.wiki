@@ -3,7 +3,7 @@
 * Send good patches to ruby-core list. Send patches, send patches and send patches. Someday the core team will say "OK, commit it by yourself" and you will be granted commit rights.
 * Port Ruby to a non-POSIX platform. The core team will grant you to the permission so that you can maintain Ruby for that platform.
 * Write a great library. If the core team wanted to add the library to Ruby's standard library, you will be granted the rights so that you can maintain it.
-  * This way is very hard because RubyGems made it easy for users to instal a new library.
+  * This way is very hard because RubyGems made it easy for users to install a new library.
 * Citing from [Linus Torvalds - Part II : Open Voices: The Linux Foundation Podcast](http://linux-foundation.org/weblogs/openvoices/linus-torvalds-part-ii/):
   * <var>Jim Zemlin</var>: Any final advice for an organization or an individual that wants to get involved in working on the Linux front?
   * <var>Linus Torvalds</var>: I get the question of “Where should I start?” fairly often and my advice is just don’t even ask that question. It’s more like if you’re not interested enough in one particular area that you already know what you want to try to do, don’t do it. Just let it go and then when you hit something where you say, “I could do this better” and you actually feel motivated enough that you go from saying that to doing that, you will have answered that question yourself.
