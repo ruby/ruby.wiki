@@ -181,10 +181,11 @@ tool/format-release ../www.ruby-lang.org 3.0.0 .
 GitHub Actions によって、雛形が pull request としてすでに作成されているので、これを更新する。
 
 なお、dateメタフィールドに未来の日時を入れると jekyll の都合でデプロイに失敗する。いろいろ言いたいことはあるが、ぐっとこらえて、pull reqがマージされるであろう時刻(=stagingに記事が掲載される時刻)より前の時刻を推定して記載しておくこと。
-`_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように。これを忘れるとダウンロードページが更新されない。
 (`rake lint` などとの都合から、事実上日本時間午前9時以降でないとリリース出来ない)
 
 </details>
+
+`_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。
 
 masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
