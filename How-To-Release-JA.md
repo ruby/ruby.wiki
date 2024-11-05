@@ -175,7 +175,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 ```
 gem install diffy
-tool/format-release ../www.ruby-lang.org 3.0.0 .
+tool/format-release ../www.ruby-lang.org 3.3.6 .
 ```
 
 GitHub Actions によって、雛形が pull request としてすでに作成されているので、これを更新する。
@@ -185,7 +185,7 @@ GitHub Actions によって、雛形が pull request としてすでに作成さ
 
 </details>
 
-`_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。
+`_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。ruby/rubyで `gem install diffy && tool/format-release ../www.ruby-lang.org 3.3.6 .` で生成する。
 
 masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
