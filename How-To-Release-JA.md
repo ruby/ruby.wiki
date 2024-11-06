@@ -161,6 +161,8 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 </details>
 
+注意: このワークフローはGitHub releaseを作成するが、2024年11月時点ではバージョン番号が最新のものであってもlatestフラグはつかない。最新のリリースであれば、ここで手動でつけておく必要がある。
+
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
 前のステップで実行したワークフローにより https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request が作られるので、GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行なった後、マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。
