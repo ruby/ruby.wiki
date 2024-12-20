@@ -12,7 +12,7 @@
 ### ruby\_3\_3
 
 * Status: maintained
-* release manager: k0kubun
+* release manager: naruse
 * ABI Version: 3.3.0
 * [Release Engineering 3.3](Release-Engineering-3.3)
 * Normal maintenance: will finish on 2026-03-31
@@ -30,7 +30,7 @@
 ### ruby\_3\_1
 
 * Status: maintained
-* release manager: hsbt
+* release manager: nagachika
 * ABI Version: 3.1.0
 * [Release Engineering 3.1](Release-Engineering-3.1)
 * Normal maintenance: will finish on 2024-03-31
