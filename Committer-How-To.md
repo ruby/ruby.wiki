@@ -35,9 +35,9 @@ After the approval, Send an email with the following information to `cvs-admin@r
   * We strongly recommend to sign up to the Redmine with your mail address because Redmine is our canonical discussion place
 * If you want to use `ruby-lang.org` domain for e-mail address like `foo@ruby-lang.org. Where to forward your mail from <var>your-account</var>@ruby-lang.org
 * We provide the free account of 1password for Ruby Core team. Please share your email address for this if you want to use it.
-* Subscribe to [ruby-core](https://ml.ruby-lang.org/mailman3/postorius/lists/ruby-core.ml.ruby-lang.org/) for discussioning feature/bugfix of Ruby.
-  * And [ruby-cvs](https://groups.google.com/u/1/a/ruby-lang.org/g/ruby-cvs) for reading every commits.
-  * subscribe to [ruby-dev](https://ml.ruby-lang.org/mailman3/postorius/lists/ruby-dev.ml.ruby-lang.org/) if you read Japanese.
+* Subscribe to [ruby-core](https://ml.ruby-lang.org/mailman3/lists/ruby-core.ml.ruby-lang.org/) for discussioning feature/bugfix of Ruby.
+  * And [ruby-cvs](https://groups.google.com/a/ruby-lang.org/g/ruby-cvs) for reading every commits.
+  * subscribe to [ruby-dev](https://ml.ruby-lang.org/mailman3/lists/ruby-dev.ml.ruby-lang.org/) if you read Japanese.
 
 ## What to do after you become a committer
 
