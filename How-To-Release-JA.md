@@ -165,7 +165,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
-前のステップで実行したワークフローにより https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request が作られる。
+前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
 
 <details>
 <summary>手動で作成する場合</summary>
