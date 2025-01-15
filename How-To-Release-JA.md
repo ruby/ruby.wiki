@@ -165,7 +165,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 ### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
 
-前のステップで実行したワークフローにより https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request が作られるので、GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行なった後、マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。
+前のステップで実行したワークフローにより https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request が作られるので、GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行ない、以下の通りに `_data/downloads.yml` と `_data/releases.yml` の更新した後マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。
 
 <details>
 <summary>手動で作成する場合</summary>
