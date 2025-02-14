@@ -6,33 +6,37 @@
 
 * Status: developing
 * release manager: naruse
+* ABI Version: 3.5.0
+
+### ruby\_3\_4
+
+* Status: maintained
+* release manager: k0kubun
 * ABI Version: 3.4.0
-* [Release Engineering 3.4](Release-Engineering-3.4)
+* Normal maintenance: will finish on 2027-03-31
+* Security maintenance: will finish on 2028-03-31
 
 ### ruby\_3\_3
 
 * Status: maintained
-* release manager: naruse
+* release manager: nagachika
 * ABI Version: 3.3.0
-* [Release Engineering 3.3](Release-Engineering-3.3)
 * Normal maintenance: will finish on 2026-03-31
 * Security maintenance: will finish on 2027-03-31
 
 ### ruby\_3\_2
 
 * Status: maintained
-* release manager: nagachika
+* release manager: hsbt
 * ABI Version: 3.2.0
-* [Release Engineering 3.2](Release-Engineering-3.2)
 * Normal maintenance: will finish on 2025-03-31
 * Security maintenance: will finish on 2026-03-31
 
 ### ruby\_3\_1
 
 * Status: maintained
-* release manager: nagachika
+* release manager: hsbt
 * ABI Version: 3.1.0
-* [Release Engineering 3.1](Release-Engineering-3.1)
 * Normal maintenance: will finish on 2024-03-31
 * Security maintenance: will finish on 2025-03-31
 
@@ -51,7 +55,6 @@
 * Status: EOL
 * release manager: usa
 * ABI Version: 2.7.0
-* [Release Engineering 2.7](Release-Engineering-2.7)
 * Normal maintenance: finished on 2022-03-31
 * Security maintenance: finished on 2023-03-31
 
@@ -60,7 +63,6 @@
 * Status: EOL
 * release manager: usa
 * ABI Version: 2.6.0
-* [Release Engineering 2.6](Release-Engineering-2.6)
 * Normal maintenance: finished on 2021-03-31
 * Security maintenance: finished on 2022-03-31
 
@@ -69,7 +71,6 @@
 * Status: EOL
 * release manager: usa
 * ABI Version: 2.5.0
-* [Release Engineering 2.5](Release-Engineering-2.5)
 * 2017-12-25: 2.5.0 released
 * Normal maintenance: finished on 2020-03-31
 * Security maintenance: finished on 2021-03-31
@@ -79,7 +80,6 @@
 * Status: EOL
 * release manager: usa
 * ABI Version: 2.4.0
-* [Release Engineering 2.4](Release-Engineering-2.4)
 * 2016-12-24: 2.4.0 released
 * Normal maintenance: finished on 2019-03-31
 * Security maintenance: finished on 2020-03-31
@@ -89,7 +89,6 @@
 * Status: [EOL](https://www.ruby-lang.org/en/news/2019/03/31/support-of-ruby-2-3-has-ended/)
 * release manager: usa
 * ABI Version: 2.3.0
-* [Release Engineering 2.3](Release-Engineering-2.3)
 * 2015-12-25: 2.3.0 released
 * Normal maintenance: finished on 2018-03-31
 * Security maintenance: finished on 2019-03-31
@@ -101,7 +100,6 @@
 * 2014-12-25: 2.2.0 released
 * Normal maintenance: finished on 2017-03-31
 * Security maintenance: finished on 2018-03-31
-* [Release Engineering 2.2](Release-Engineering-2.2)
 
 ### ruby\_2\_1
 
@@ -110,7 +108,6 @@
 * 2013-12-26: 2.1.0 released
 * Normal maintenance: finished on 2016-03-30
 * Security maintenance: finished on 2017-03-31
-* [Release Engineering 2.1](Release-Engineering-2.1)
 
 ### ruby\_2\_0_0
 
