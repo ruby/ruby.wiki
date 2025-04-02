@@ -219,8 +219,9 @@ ruby ruby-master/tool/merger.rb teenyup
 * https://github.com/ruby/docs.ruby-lang.org
 * https://github.com/rurema/doctree
 * https://github.com/ruby/actions
-    * `.github/workflows/snapshot-ruby_*.yml`
-    * `tool/snapshot/update_index.rb` の `DIRS` (これは preview リリースの時点で必要)
+    * `.github/workflows/snapshot-ruby_X_Y.yml` を追加
+    * `README.md` の badge も追加
+    * `tool/update_index.rb` の `DIRS` (これは preview リリースの時点で必要)
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
 * https://github.com/ruby/ruby/wiki/Release-Engineering
@@ -230,7 +231,8 @@ EOL
 
 * https://github.com/ruby/docs.ruby-lang.org
 * https://github.com/ruby/ruby/actions
-    * `.github/workflows/snapshot-ruby_*.yml`
+    * `.github/workflows/snapshot-ruby_X_Y.yml` の削除
+    * `README.md` の badge も削除  
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
 * <s>https://github.com/ruby/chkbuild の OldestMaintainedRelease</s> (https://cache.ruby-lang.org/pub/misc/ci_versions/cruby.json からとるようになったので不要)
