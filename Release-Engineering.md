@@ -34,11 +34,11 @@
 
 ### ruby\_3\_1
 
-* Status: maintained
+* Status: EOL
 * release manager: hsbt
 * ABI Version: 3.1.0
-* Normal maintenance: will finish on 2024-03-31
-* Security maintenance: will finish on 2025-03-31
+* Normal maintenance: finished on 2024-03-31
+* Security maintenance: finished on 2025-03-31
 
 ### ruby\_3\_0
 
@@ -47,7 +47,7 @@
 * ABI Version: 3.0.0
 * [Release Engineering 3.0](Release-Engineering-3.0)
 * Normal maintenance: finished on 2023-03-31
-* Security maintenance: will finish on 2024-03-31
+* Security maintenance: finished on 2024-03-31
 
 
 ### ruby\_2\_7
