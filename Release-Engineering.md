@@ -29,7 +29,7 @@
 * Status: maintained
 * release manager: hsbt
 * ABI Version: 3.2.0
-* Normal maintenance: will finish on 2025-03-31
+* Normal maintenance: finished on 2025-03-31
 * Security maintenance: will finish on 2026-03-31
 
 ### ruby\_3\_1
