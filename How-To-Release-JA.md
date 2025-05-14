@@ -133,7 +133,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 最新のstableリリースの場合は、作られたGitHub releaseを編集してSet as the latest releaseにチェックをいれる。
 
-## 5. リリースアナウンス
+## 5. リリースアナウンスを掲載する
 ### www\.ruby-lang\.org
 
 前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
