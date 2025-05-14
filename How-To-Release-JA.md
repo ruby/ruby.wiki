@@ -134,7 +134,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 最新のstableリリースの場合は、作られたGitHub releaseを編集してSet as the latest releaseにチェックをいれる。
 
 ## 5. リリースアナウンス
-### www.ruby-lang.org
+### www\.ruby-lang\.org
 
 前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
 
@@ -163,7 +163,7 @@ GitHub上のエディタ等何らかの方法でauthorを修正し、必要な�
 
 ### X
 
-Xでリリースした旨をつぶやく。
+Xでリリースした旨をつぶやいてRT数を稼ごう :)
 
 # リリース後関連作業
 
