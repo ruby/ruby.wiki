@@ -133,7 +133,8 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 最新のstableリリースの場合は、作られたGitHub releaseを編集してSet as the latest releaseにチェックをいれる。
 
-## 5. リリースアナウンスをwww.ruby-lang.orgに掲載する
+## 5. リリースアナウンス
+### www.ruby-lang.org
 
 前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
 
@@ -156,9 +157,13 @@ GitHub Actions によって、雛形が pull request としてすでに作成さ
 
 GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行ない、以下の通りに `_data/downloads.yml` と `_data/releases.yml` の更新した後マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
-### _data の更新方法
+#### _data の更新方法
 
 `_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。ruby/rubyで `gem install diffy && tool/format-release ../www.ruby-lang.org 3.3.6 .` で生成する。
+
+### X
+
+Xでリリースした旨をつぶやく。
 
 # リリース後関連作業
 
