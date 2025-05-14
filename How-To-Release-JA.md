@@ -1,53 +1,37 @@
-# リリース作業手順
-
-## メンテナンスブランチの場合
-
-### 1. 日々淡々とバックポートを行う。
+# リリース準備
+## バックポート
 
 バックポートの方法は
 
 ```sh
 ruby ruby-master/tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
 ```
-である。チケットの番号、リビジョン番号は数字のみで。
-
-バックポートチケットがないこともあるので、その場合は`--ticket=`は省略。
-
-バックポート元がない修正の場合は手動でコミットすることになるが、コミットの前に
-
-```sh
-ruby ruby-master/tool/merger.rb revisionup
-```
-を忘れずに。適切に`version.h`を更新してくれる。
-
-なお、ここで使うrubyおよびmerger.rbはmaster最新が望ましい。
-他のブランチのmerger.rbはバグったままであることが多い(いちいちバックポートしない)ので、これが安心確実。
-何か不都合があったら、ちゃんと直してmasterにコミットしておこう。
-
-ちなみに、チケット番号を入れ忘れた場合、コミットメッセージはもちろんもはや変えられないが、Redmine側は
-[リビジョンのページ](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/53101) からチケットを紐付けることが出来る。
+である。チケットの番号、リビジョン番号は数字のみで。バックポートチケットがないこともあるので、その場合は`--ticket=`は省略。
+チケット番号を入れ忘れた場合、コミットメッセージはもちろんもはや変えられないが、Redmine側は
+[リビジョンのページ](https://bugs.ruby-lang.org/projects/ruby-master/repository/git/revisions/65e02ab1a6e4482f417ec1d1cb4453958ad36ca3) からチケットを紐付けることが出来る。
 
 **なお、セキュリティissueについては別途取り扱われているので、非公開ドキュメントに記載してある「対応手順」を確認すること**
 
 バックポートが必要なチケットの一覧は `tool/redmine-backporter.rb` で `ls` を実行すると確認できる。
 このコマンドで `show チケット番号` をした後 `backport` をすると merger.rb コマンドが出力でき、`done` でバックポートステータスを更新できる。
 
-### 2. じっと[RubyCI](http://rubyci.org/)を眺め続ける。
+## [RubyCI](http://rubyci.org/)の確認
 
 更新されるまで時間がかかるので気長に待つこと。
 
-原則として、RubySpecを含めて、問題がいっさいない場合しかリリースしない。EかFがあったら1.に戻ろう。
+原則として、RubySpecを含めて、問題がいっさいない場合しかリリースしない。EかFがあったらバックポート作業に戻る。
 ただし、プラットフォーム特有の何かとか、タイミングによって起きたりするエラーは往々にしてあるので、その辺は以前のリリース時の結果も踏まえて臨機応変に。
 RubySpecのバグとかもたまにあるので、見つけたら報告して直してもらう。
 
-### 3. 機が熟したと思ったら、タグを打つ。
+# リリース作業
 
-タグの打ち方は、
+## 1. タグを打つ
+
+version.h の `RUBY_VERSION_TEENY` や `RUBY_PATCHLEVEL` が更新済みの状態で以下のコマンドを使うと、`git tag vX_Y_Z` とタグのpushが行なわれる。
 
 ```sh
 ruby ruby-master/tool/merger.rb tag
 ```
-である。
 
 previewやrcの場合は、
 
@@ -57,20 +41,9 @@ ruby ruby-master/tool/merger.rb tag 3.4.0-rc1
 
 などと、明確に対象を引数として指定する必要がある。
 
-**できごころでpreview/rcをalphaやbetaにしないように。Gem::Versionの比較順はdev<preview<rcという順序を前提にしているため、devを指定しているgemがalphaだと壊れる**
+**preview/rcをalphaやbetaにしないように。Gem::Versionの比較順はdev < preview < rcという順序を前提にしているため、devを指定しているgemがalphaだと壊れる**
 
-<details>
-<summary>ミスが発覚したなど、なんらかの理由でタグを消す場合</summary>
-
-以下のようにする。
-
-```sh
-ruby ruby-master/tool/merger.rb removetag 3.4.0-rc1
-```
-
-</details>
-
-### 4. GitHub Actions でパッケージを作る。
+## 2. GitHub Actions でパッケージを作る
 
 `ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` レポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
 
@@ -101,9 +74,9 @@ Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパ�
 
 何か問題があれば https://github.com/ruby/actions/actions?workflow=Make+draft+release+package からログを見て修正する。
 
-draft-release workflow によるテストが全て完了した場合 https://github.com/ruby/www.ruby-lang.org/pull/3342 のように 7. で必要となるリリースアナウンスの雛形が作成される。
+draft-release workflow によるテストが全て完了した場合 https://github.com/ruby/www.ruby-lang.org/pull/3342 のようにリリースアナウンスの雛形が作成される。
 
-### 5. できたパッケージをテストする
+## 3. パッケージをテストする
 
 RubyCIで緑だから、といって油断はできないので、ちゃんとパッケージ自体をテストする必要がある。
 また、なるべく多様な環境で確認することが望ましい。
@@ -115,10 +88,7 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz
 ```
 
-### 6. もう大丈夫かなーと思ったらリリースする。
-
-テスト配布をしていたならばそれをちゃんと削除して、その上でリリースを行うことになる。
-なお、マズった、と思ったら、3.で打ったタグを削除(3.を参照)して1.に戻る。その際、 https://github.com/ruby/www.ruby-lang.org/ に自動作成された pull request は閉じておくことが望ましい。
+## 4. リリースする
 
 リリースとは要するに公開ディレクトリにパッケージファイルを置くことである。
 
@@ -163,7 +133,7 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 最新のstableリリースの場合は、作られたGitHub releaseを編集してSet as the latest releaseにチェックをいれる。
 
-### 7. へこへことリリースアナウンスを書いてwww.ruby-lang.orgに掲載する。
+## 5. リリースアナウンスをwww.ruby-lang.orgに掲載する
 
 前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
 
@@ -186,27 +156,11 @@ GitHub Actions によって、雛形が pull request としてすでに作成さ
 
 GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行ない、以下の通りに `_data/downloads.yml` と `_data/releases.yml` の更新した後マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
-#### _data の更新方法
+### _data の更新方法
 
 `_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。ruby/rubyで `gem install diffy && tool/format-release ../www.ruby-lang.org 3.3.6 .` で生成する。
 
-### 8. バージョン番号の teeny を上げておく (optional)
-
-rubyspec はバージョン番号でテストを分岐することがよくあるので、新たにバックポートをはじめる前に teeny を上げておこう。
-仕様の変化するような変更はしないというのが基本方針だが rubyspec は仕様というより不具合もそのまま再現したテストが良く書かれる。
-
-``` 
-ruby ruby-master/tool/merger.rb teenyup
-```
-
-これをやるかどうかは人による。やらなくてもいい。
-
-### 10. これですべき作業は全てである。お疲れ様でした。
-
-後はXでリリースした旨をつぶやいてRT数を稼ごう :)
-
-リリース後関連作業
-------------------
+# リリース後関連作業
 
 リリース後のリリースに関連する作業のリストです。
 手を動かす人はリリースした人とは関係ないものも含まれます。
@@ -240,8 +194,7 @@ EOL
 * 管理の カスタムフィールド » チケット » Backport の更新
 
 
-初回リリース(X.Y.0)の場合の特記事項、追加作業について
------------------------------------------------------
+## 初回リリース(X.Y.0)の場合の特記事項、追加作業について
 
 ### preview、rcについて
 
