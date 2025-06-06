@@ -78,7 +78,7 @@ See [Building Ruby](https://docs.ruby-lang.org/en/master/contributing/building_r
   * Mirror (fetch *and merge pull requests*): https://github.com/ruby/ruby.git
      * To avoid overloading the master server, it's strongly recommended to use this for `git fetch` or `git clone`.
      * **You may not directly push commits to `master` branch on GitHub, but you can merge pull requests** and they'll be automatically synced to the master repository.
-         * You need to be in ruby organization's ruby-committers team on GitHub to have access to merge pull requests. Ask @hsbt to get invited.
+         * You need to be in ruby organization's ruby-committers team on GitHub to have access to merge pull requests. Ask @hsbt to get invited if there is no response in [Redmine issue](https://github.com/ruby/ruby/wiki/Committer-How-To#how-to-register-you-as-a-committer) after Matz's approval
          * Even if you have access to, you may not create a topic branch on GitHub ruby/ruby . Use your own fork to create a pull request.
          * Both "Squash and merge" and "Rebase and merge" are allowed. Feel free to use what you prefer.
   * Master (for committer's push): https://git.ruby-lang.org/ruby.git
