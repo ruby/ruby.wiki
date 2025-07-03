@@ -1,5 +1,3 @@
-# Security
-
 This page outlines the process for handling security vulnerabilities in Ruby.
 
 ## Process for Security Fixes
