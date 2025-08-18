@@ -47,7 +47,6 @@ Most CI servers run on AWS, and are maintained by (mainly) @hsbt and @mame
   * "WSL2" runs on Azure, and is maintained by @mame
   * "SPARC" series is supported by Fujitsu, and maintained by @mame
 * arm64 (aarch64), arm32
-  * <s>"Ubuntu arm neoverse" is supported by Arm and Equinix on their [Works on Arm program](https://github.com/WorksOnArm/equinix-metal-arm64-cluster), and maintained by @jaruga</s> This server is going to be dropped by 10th August 2024. See [this ticket](https://bugs.ruby-lang.org/issues/20658) for details.
   * "Ubuntu armv7l eabihf" is maintained by @naruse
   * "Android" runs on [GitHub Actions](https://github.com/mame/rubyci-android), and is maintained by @mame
   * "Raspbian" series is maintained by @znz
