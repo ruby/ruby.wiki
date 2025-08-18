@@ -12,61 +12,6 @@ https://ci.appveyor.com/project/ruby/ruby
 
 * Executed for each commit and pull request
 
-## Travis CI
-
-CI for non-x86 CPU architectures
-
-We only manage [non-x86_64 free pipelines](https://docs.travis-ci.com/user/billing-overview/).
-
-https://www.travis-ci.com/github/ruby/ruby
-
-* Executed for each commit and pull request
-
-### How to react for Travis CI issues
-
-#### Infra issue
-
-If you see Travis CI infra issues, please consider the following options.
-* Check Travis CI Status page <https://www.traviscistatus.com/>.
-* Contact Jun Aruga via ruby-lang Slack or e-mail `jaruga _AT_ ruby-lang.org`.
-* Contact Travis support via e-mail `support _AT_ travis-ci.com` or <https://support.travis-ci.com/>.
-  This is the most reliable way to fix the issues. Travis support responses quickly.
-* Add the unstable job name to the `matrix - allow_failures`. Ideally we want to remove the job name from the `allow_failures` to avoid unintentional new test failures.
-* Drop the unstable job name in the `matrix - include`, commenting it out.
-
-#### Test failures
-
-The Travis arm32/ppc64le/s390x cases are aligned with RubyCI's Ubuntu arm64-neoverse/ppc64le/s390x servers. Try to reproduce on the servers. The `make -jN` used in Travis may cause Travis specific failures as `make -jN` is not used in RubyCI.
-
-If you see Travis CI test failures, please consider the following options.
-* Fix the issue.
-* Add `pend` for the failing test using `test-unit` as a workaround to avoid the new failures unintentionally are injected.
-  * Pend by `RUBY_PLATFORM =~ /<platform_keyowrd>/`. See [this example](https://github.com/ruby/rdoc/commit/42cdad1cf2961f5d60474bbbe149dcea09870492).
-  * Pend by [Travis environment variables](https://docs.travis-ci.com/user/environment-variables/#default-environment-variables) `ENV['TRAVIS']` and `ENV['TRAVIS_CPU_ARCH']`.
-    ```
-    if ENV['TRAVIS'] && ENV['TRAVIS_CPU_ARCH'] == 'ppc64le' # arm64/ppc64le/s390x
-      pend('something')
-    end
-    ```
-* Add the unstable job name to the `matrix - allow_failures`.
-
-### Log of credits
-
-We need to ask Travis CI support to add the credits regularly to run Travis CI. Below are the history.
-
-* 2023/11/10: Remaining credits: 19440 after running 3 jobs around for 4 months. That means we used around 463 credits per month per job.
-* 2023/05/22: 25K credits were added.
-
-## Cirrus CI
-
-<s>CI for Arm CPU architectures.</s>
-
-Removed due to inconsistent infra issues. We use GitHub Actions `yjit-macos.yml` for Arm64 cases.
-
-https://cirrus-ci.com/github/ruby/ruby/master
-
-* <s>Executed for each commit and pull request</s>
-
 ## Launchable CI
 
 A test failure analysis tool triggered by pull-requests and pushes.
