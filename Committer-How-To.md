@@ -11,7 +11,7 @@
 ## How to register you as a committer
 
 1. An existing committer can suggest to make you a new committer by creating a Misc ticket in [Redmine](https://bugs.ruby-lang.org/).
-2. You need to reply the ticket that you want to be a committer.
+2. You need to reply to the ticket that you want to be a committer.
 3. Matz replies to the ticket with his approval.
 
 It is recommended that the proposer gets a rough consensus of committers who are working in the area which you will work in. After you become a committer, these committers should review your commit, and the proposer must mentor you.
