@@ -2,15 +2,22 @@
 
 https://github.com/ruby/ruby/actions
 
-* Executed for each commit and pull request
+The main CI. It is executed for each commit and pull request, and covers the following cases. 
 
-## Appveyor
+* Linux: x86_64, arm64, ppc64le, s390x
+* MacOS: x86_64, arm64
+* Windows: x86_64, arm64
 
-CI for Windows
+The GitHub Actions x86_64 and arm64 are GitHub hosting CI provided by GitHub. The supported runner images are [here](https://github.com/actions/runner-images). The GitHub Actions ppc64le and s390x are a self hosting CI provided by [IBM/actionspz](https://github.com/IBM/actionspz) project.
 
-https://ci.appveyor.com/project/ruby/ruby
+The following projects use the GitHub Actions ppc64le/s390x.
 
-* Executed for each commit and pull request
+* [ruby/ruby](https://github.com/ruby/ruby)
+* [ruby/fiddle](https://github.com/ruby/fiddle)
+* [ruby/openssl](https://github.com/ruby/openssl)  (working in progress)
+* [ruby/prism](https://github.com/ruby/prism)
+* [ruby/psych](https://github.com/ruby/psych)
+* [ruby/zlib](https://github.com/ruby/zlib)
 
 ## Launchable CI
 
