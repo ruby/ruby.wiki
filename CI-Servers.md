@@ -14,7 +14,7 @@ The following projects use the GitHub Actions ppc64le/s390x.
 
 * [ruby/ruby](https://github.com/ruby/ruby)
 * [ruby/fiddle](https://github.com/ruby/fiddle)
-* [ruby/openssl](https://github.com/ruby/openssl)  (working in progress)
+* [ruby/openssl](https://github.com/ruby/openssl)
 * [ruby/prism](https://github.com/ruby/prism)
 * [ruby/psych](https://github.com/ruby/psych)
 * [ruby/zlib](https://github.com/ruby/zlib)
