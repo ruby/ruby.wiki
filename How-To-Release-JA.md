@@ -27,7 +27,7 @@ RubySpecのバグとかもたまにあるので、見つけたら報告して直
 
 ## 1. タグを打つ
 
-version.h の `RUBY_VERSION_TEENY` や `RUBY_PATCHLEVEL` が更新済みの状態で以下のコマンドを使うと、`git tag vX_Y_Z` とタグのpushが行なわれる。
+version.h の `RUBY_VERSION_TEENY` や `RUBY_PATCHLEVEL` が更新済みの状態で以下のコマンドを使うと、`git tag vX.Y.Z` (Ruby 3.x では `vX_Y_Z`) とタグのpushが行なわれる。
 
 ```sh
 ruby ruby-master/tool/merger.rb tag
@@ -92,7 +92,7 @@ wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz
 
 リリースとは要するに公開ディレクトリにパッケージファイルを置くことである。
 
-https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch をリリース対象の Ruby のバージョンを入力して実行する。
+https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch をリリース対象の Ruby のバージョン (例: `4.0.0`) を入力して実行する。
 
 <details>
 <summary>このワークフローによって実行される作業の詳細</summary>
