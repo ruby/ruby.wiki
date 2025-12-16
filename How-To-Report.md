@@ -1,7 +1,5 @@
 How to report bugs in Ruby
 
-日本語版(Japanese version): [How To Report JA](How-To-Report-JA).
-
 If you've encountered a bug in Ruby please report it to the redmine issuetracker available at https://bugs.ruby-lang.org.  Do not report security vulnerabilities here, please report through our [bounty program page at HackerOne](https://hackerone.com/ruby) or mail security@ruby-lang.org.
 
 ## Important
