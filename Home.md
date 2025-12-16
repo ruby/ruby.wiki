@@ -11,7 +11,7 @@ Follow [news announcements on www.ruby-lang.org](https://www.ruby-lang.org/en/ne
 ## For Developers
 
 * [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA) \(Japanese)
-* [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA) \(Japanese)
+* [How To Report](How-To-Report)
 * [How To Request Features](How-To-Request-Features)
 * [How To Request Backport](How-To-Request-Backport)
 * [How To Contribute](How-To-Contribute)
