@@ -8,7 +8,7 @@
 ### For developers
 - [Developer How To](Developer-How-To), [Developer How To JA](Developer-How-To-JA)
 - [How To Contribute](How-To-Contribute)
-- [How To Report](How-To-Report), [How To Report JA](How-To-Report-JA)
+- [How To Report](How-To-Report)
 - [How To Request Backport](How-To-Request-Backport)
 - [How To Request Features](How-To-Request-Features)
 - [Developers Meeting](Developers-Meeting)
