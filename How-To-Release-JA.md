@@ -192,6 +192,7 @@ ruby ruby-master/tool/merger.rb teenyup
 * https://github.com/ruby/actions
     * `.github/workflows/snapshot-ruby_X_Y.yml` を追加
     * `README.md` の badge も追加
+    * `.github/workflows/docs.yml` の rdoc 生成対象の更新
     * `tool/update_index.rb` の `DIRS` (これは preview リリースの時点で必要)
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
@@ -203,7 +204,8 @@ EOL
 * https://github.com/ruby/docs.ruby-lang.org
 * https://github.com/ruby/ruby/actions
     * `.github/workflows/snapshot-ruby_X_Y.yml` の削除
-    * `README.md` の badge も削除  
+    * `README.md` の badge も削除
+    * `.github/workflows/docs.yml` の rdoc 生成対象の更新
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
 * <s>https://github.com/ruby/chkbuild の OldestMaintainedRelease</s> (https://cache.ruby-lang.org/pub/misc/ci_versions/cruby.json からとるようになったので不要)
