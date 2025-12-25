@@ -205,7 +205,9 @@ EOL
 * https://github.com/ruby/ruby/actions
     * `.github/workflows/snapshot-ruby_X_Y.yml` の削除
     * `README.md` の badge も削除
-    * `.github/workflows/docs.yml` の rdoc 生成対象の更新
+    * `.github/workflows/docs.yml` の `docs.ruby-lang.org/en/` 生成対象の更新
+* https://github.com/rurema/generated-documents
+    * `tool/vars.rb` の `docs.ruby-lang.org/ja/` 生成対象の更新
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/branches.yml
 * https://github.com/ruby/www.ruby-lang.org/blob/master/_data/downloads.yml
 * <s>https://github.com/ruby/chkbuild の OldestMaintainedRelease</s> (https://cache.ruby-lang.org/pub/misc/ci_versions/cruby.json からとるようになったので不要)
