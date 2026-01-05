@@ -6,7 +6,15 @@
 
 * Status: developing
 * release manager: naruse
-* ABI Version: 3.5.0
+* ABI Version: 4.1.0
+
+### ruby\_4\_0
+
+* Status: maintained
+* release manager: k0kubun
+* ABI Version: 4.0.0
+* Normal maintenance: will finish on 2028-03-31
+* Security maintenance: will finish on 2029-03-31
 
 ### ruby\_3\_4
 
