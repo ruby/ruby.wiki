@@ -19,7 +19,7 @@
 ### ruby\_3\_4
 
 * Status: maintained
-* release manager: k0kubun
+* release manager: nagachika
 * ABI Version: 3.4.0
 * Normal maintenance: will finish on 2027-03-31
 * Security maintenance: will finish on 2028-03-31
@@ -27,7 +27,7 @@
 ### ruby\_3\_3
 
 * Status: maintained
-* release manager: nagachika
+* release manager: hsbt
 * ABI Version: 3.3.0
 * Normal maintenance: will finish on 2026-03-31
 * Security maintenance: will finish on 2027-03-31
