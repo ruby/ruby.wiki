@@ -36,7 +36,7 @@ ruby ruby-master/tool/merger.rb tag
 previewやrcの場合は、
 
 ```sh
-ruby ruby-master/tool/merger.rb tag 3.4.0-rc1
+ruby ruby-master/tool/merger.rb tag 4.1.0-preview1
 ```
 
 などと、明確に対象を引数として指定する必要がある。
@@ -59,7 +59,7 @@ b. https://github.com/ruby/actions の `tool/trigger-draft-release.sh` をタグ
 
 ```
 git pull 
-./tool/trigger-draft-release.sh v3_4_0_rc1 
+./tool/trigger-draft-release.sh v4.1.0-preview1 
 ```
 
 c. webhook 経由で実行する。(hub コマンドを使っていて `~/.config/hub` から読めるなら `TOKEN` は省略可能)
@@ -70,7 +70,7 @@ c. webhook 経由で実行する。(hub コマンドを使っていて `~/.confi
 
 </details>
 
-Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパッケージがアップロードされているのを確認する。(例: `https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz`)
+Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパッケージがアップロードされているのを確認する。(例: `https://ftp.ruby-lang.org/pub/tmp/ruby-4.0.0-draft.tar.gz`)
 
 何か問題があれば https://github.com/ruby/actions/actions?workflow=Make+draft+release+package からログを見て修正する。
 
@@ -85,7 +85,7 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 テストに際しては、configure時に `--with-baseruby=noruby` などとして、rubyがない環境でビルドできることも確認すること。
 
 ```
-wget https://ftp.ruby-lang.org/pub/tmp/ruby-3.3.5-draft.tar.gz
+wget https://ftp.ruby-lang.org/pub/tmp/ruby-4.0.0-draft.tar.gz
 ```
 
 ## 4. リリースする
@@ -101,24 +101,24 @@ https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch
  * もし実行されない場合は [tool/release.sh](https://github.com/ruby/ruby/blob/master/tool/release.sh) を使ってもよい。AWSのcredentialは普通は自分で作れないようになっているので、admin (e.g. @hsbt) に連絡してIAM userの作成とそのcredentialの共有をしてもらい、`aws configure --profile ruby` しておく。
 
 ```
-tool/release.sh 3.0.0
+tool/release.sh 4.0.0
 ```
 
 * Fastlyのネガティブキャッシュのパージが実行される。
   * 実行されない場合はSlack上で以下のようにキャッシュをパージする。
 
 ```
-@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.gz
-@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.xz
-@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.zip
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.tar.gz
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.tar.xz
+@ruboty fastly purge https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.zip
 ```
 
 * changelog として `tool/gen-github-release.rb` が実行され、GitHub の `ruby/ruby` の Releases に作成される
-  * うまく動かない場合は環境変数 `GITHUB_TOKEN` に `ruby/ruby` のリポジトリの Contents scope に read/write 権限を持つ credential を設定して以下のコマンドを実行する。3.2.1 リリースの時の実行例は以下の通り。
+  * うまく動かない場合は環境変数 `GITHUB_TOKEN` に `ruby/ruby` のリポジトリの Contents scope に read/write 権限を持つ credential を設定して以下のコマンドを実行する。4.0.1 リリースの時の実行例は以下の通り。
 
 ```
-$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 # 出力確認
-$ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
+$ ruby tool/gen-github-release.rb v4.0.0 v4.0.1 # 出力確認
+$ ruby tool/gen-github-release.rb v3.0.0 v4.0.1 --no-dry-run # GitHub に作成
 ```
 * https://cache.ruby-lang.org/pub/ruby/index.txt の更新
   * うまく動かない場合は https://github.com/ruby/actions/actions/workflows/update_index.yml を workflow dispatch から実行するか、cron で毎時実行されるのを待つ
@@ -143,12 +143,12 @@ $ ruby tool/gen-github-release.rb v3_2_0 v3_2_1 --no-dry-run # GitHub に作成
 
 アナウンス文中にはダウンロードURLやハッシュ値を書くことになる。
 4.でコピペしておいた内容を転記するわけだが、パッケージのパスを有効なURLに書き換えるのを忘れないように。
-なおURLは `https://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.3.拡張子` になる。
+なおURLは `https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.拡張子` になる。
 このとき、[tool/format-release](https://github.com/ruby/ruby/blob/master/tool/format-release)を用いてパッチを作成し、 `git apply release.patch` で反映してもよい。
 
 ```
 gem install diffy
-tool/format-release ../www.ruby-lang.org 3.3.6 .
+tool/format-release ../www.ruby-lang.org 4.0.0 .
 ```
 
 GitHub Actions によって、雛形が pull request としてすでに作成されているので、これを更新する。
