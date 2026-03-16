@@ -92,7 +92,7 @@ wget https://ftp.ruby-lang.org/pub/tmp/ruby-4.0.0-draft.tar.gz
 
 リリースとは要するに公開ディレクトリにパッケージファイルを置くことである。
 
-https://github.com/ruby/ruby/actions/workflows/release.yml の workflow_dispatch をリリース対象の Ruby のバージョン (例: `4.0.0`) を入力して実行する。
+https://github.com/ruby/ruby/actions/workflows/publish.yml の workflow_dispatch をリリース対象の Ruby のバージョン (例: `4.0.0`) を入力して実行する。
 
 <details>
 <summary>このワークフローによって実行される作業の詳細</summary>
