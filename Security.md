@@ -98,6 +98,20 @@ On the planned release day, the following steps are taken:
 3. The security advisory on `www.ruby-lang.org` is merged and the site is deployed. The Fastly cache is purged as needed.
 4. The vulnerability disclosure is shared with the original reporter.
 
+## Default Gems
+
+For vulnerabilities in default gems, the minimum required process is:
+
+1. **Obtain a CVE** — via GitHub Security Advisories, HackerOne, or MITRE.
+2. **Fix the vulnerability** in the upstream gem repository.
+3. **Release a new gem version** containing the fix. This can be done at any time and only requires a single release.
+
+In addition to the above, the following steps are appreciated but not strictly required of the gem maintainer:
+
+a. **Post a security announcement** on www.ruby-lang.org.
+b. **Release updated versions for currently supported Ruby branches** (e.g. Ruby 3.3–4.0) as patch-level releases (x.y.z or x.y.z.1) that contain only the security fix and no feature additions.
+c. **Open pull requests** to update the gem version in each affected Ruby stable branch.
+
 ### Disclose CVE
 
 After a vulnerability has been publicly disclosed, notify MITRE to update the CVE entry by following these steps:
