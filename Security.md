@@ -106,6 +106,8 @@ For vulnerabilities in default gems, the minimum required process is:
 2. **Fix the vulnerability** in the upstream gem repository.
 3. **Release a new gem version** containing the fix. This can be done at any time and only requires a single release.
 
+**Note:** When using GitHub as CNA, publish the GHSA at the same time as disclosure. Otherwise the CVE will not appear on cve.org. This is especially important for default gems, as the CVE may be the only public record of the vulnerability.
+
 In addition to the above, the following steps are appreciated but not strictly required of the gem maintainer:
 
 a. **Post a security announcement** on www.ruby-lang.org.
