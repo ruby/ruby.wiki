@@ -14,7 +14,7 @@ Security vulnerabilities should be reported via a private channel to ensure resp
 
 * The primary method for reporting is through [HackerOne](https://hackerone.com/ruby).
 * Reports sent to `security at ruby-lang.org` will be redirected to HackerOne.
-* **DO NOT report vulnerabilities via Redmine or GitHub**, as they immediately publishes reported problems, which is not suitable for security issues.
+* **DO NOT report vulnerabilities via Redmine or GitHub**, as they immediately publish reported problems, which is not suitable for security issues.
 
 ### Triage
 
@@ -31,7 +31,7 @@ Once a report is received on HackerOne, a triage process is conducted to determi
   * **Classification**:
     * If the issue is deemed a non-security bug, the reporter is informed, and they are requested to create a ticket on `bugs.ruby-lang.org`. The HackerOne ticket is closed as `Informative`.
     * If the issue is a third-party library's problem, the reporter is informed, and the ticket is closed as `Informative`.
-    * If the report is confirmed as a vulnerability, the HackerOne ticket status is set to `Triaged`. and the process moves to the next step.
+    * If the report is confirmed as a vulnerability, the HackerOne ticket status is set to `Triaged`, and the process moves to the next step.
 
 ### Create dedicated Slack channel
 
@@ -69,21 +69,20 @@ The process of resolving the vulnerability is conducted privately.
 ```
 Email example
 
-Subject: Advance notice: Security release plan of Ruby 2.6.9 / 2.7.5 / 3.0.3
+Subject: Advance notice: Security release plan of Ruby x.y.a / x.y.b / x.y.c
 
 Hello,
 
-We are planning to make a security release of Ruby on 2021/11/24 night in JST.
+We are planning to make a security release of Ruby on YYYY/MM/DD night in JST.
 
-They will include two new security fixes:
+They will include N new security fix(es):
 
-* CVE-2021-41816
-* CVE-2021-41819
+* CVE-YYYY-XXXXX
 
 Best regards,
 ```
 
-That mail is for coordination with the following stakeholders is crucial before public disclosure.
+Coordination with the following stakeholders is crucial before public disclosure.
 
 * Distribution maintainers: RedHat and Debian
 * Service Providers: AWS, GitHub and CircleCI
@@ -97,6 +96,28 @@ On the planned release day, the following steps are taken:
 2. The team waits for the CI to build the release tarballs, which are then placed on S3.
 3. The security advisory on `www.ruby-lang.org` is merged and the site is deployed. The Fastly cache is purged as needed.
 4. The vulnerability disclosure is shared with the original reporter.
+
+### Disclose CVE
+
+After a vulnerability has been publicly disclosed, update the CVE record so it appears on cve.org.
+
+**If the CVE was assigned via GitHub (CNA):** Publish the GitHub Security Advisory (GHSA). This automatically propagates the CVE record to cve.org.
+
+**If the CVE was assigned via MITRE:** Notify MITRE to update the CVE entry by following these steps:
+
+1.  **Navigate to the request form:**
+    Open the form at [https://cveform.mitre.org/](https://cveform.mitre.org/).
+
+2.  **Complete the form for publication notification:**
+    *   **Select a request type:** `Notify CVE about a publication`
+    *   **Enter your e-mail address:** `security@ruby-lang.org`
+    *   **Enter a PGP Key (to encrypt):** Provide the public key for `security@ruby-lang.org`, which can be found at [https://www.ruby-lang.org/security.asc](https://www.ruby-lang.org/security.asc).
+    *   **Link to the advisory:** Enter the URL of the security advisory (the corresponding article on `www.ruby-lang.org`).
+    *   **CVE IDs of vulnerabilities to be published:** Provide the CVE ID to be published.
+    *   **Additional information and CVE ID description updates:** Add any other relevant details.
+    *   **Date published (e.g., mm/dd/yyyy):** Enter the publication date.
+
+3.  **Submit the form.**
 
 ## Default Gems
 
@@ -113,24 +134,6 @@ In addition to the above, the following steps are appreciated but not strictly r
 a. **Post a security announcement** on www.ruby-lang.org.
 b. **Release updated versions for currently supported Ruby branches** (e.g. Ruby 3.3–4.0) as patch-level releases (x.y.z or x.y.z.1) that contain only the security fix and no feature additions.
 c. **Open pull requests** to update the gem version in each affected Ruby stable branch.
-
-### Disclose CVE
-
-After a vulnerability has been publicly disclosed, notify MITRE to update the CVE entry by following these steps:
-
-1.  **Navigate to the request form:**
-    Open the form at [https://cveform.mitre.org/](https://cveform.mitre.org/).
-
-2.  **Complete the form for publication notification:**
-    *   **Select a request type:** `Notify CVE about a publication`
-    *   **Enter your e-mail address:** `security@ruby-lang.org`
-    *   **Enter a PGP Key (to encrypt):** Provide the public key for `security@ruby-lang.org`, which can be found at [https://www.ruby-lang.org/security.asc](https://www.ruby-lang.org/security.asc).
-    *   **Link to the advisory:** Enter the URL of the security advisory (the corresponding article on `www.ruby-lang.org`).
-    *   **CVE IDs of vulnerabilities to be published:** Provide the CVE ID to be published.
-    *   **Additional information and CVE ID description updates:** Add any other relevant details.
-    *   **Date published (e.g., mm/dd/yyyy):** Enter the publication date.
-
-3.  **Submit the form.**
 
 ## Appendix
 
