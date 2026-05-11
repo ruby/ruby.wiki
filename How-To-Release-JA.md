@@ -30,13 +30,13 @@ RubySpecのバグとかもたまにあるので、見つけたら報告して直
 version.h の `RUBY_VERSION_TEENY` や `RUBY_PATCHLEVEL` が更新済みの状態で以下のコマンドを使うと、`git tag vX.Y.Z` (Ruby 3.x では `vX_Y_Z`) とタグの `git@git.ruby-lang.org:ruby.git` へのpushが行なわれる。
 
 ```sh
-ruby ruby-master/tool/merger.rb tag
+ruby tool/merger.rb tag
 ```
 
 previewやrcの場合は、
 
 ```sh
-ruby ruby-master/tool/merger.rb tag 4.1.0-preview1
+ruby tool/merger.rb tag 4.1.0-preview1
 ```
 
 などと、明確に対象を引数として指定する必要がある。
