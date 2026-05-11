@@ -1,10 +1,15 @@
-# リリース準備
+# リリース前作業
+
+<details>
+
+<summary>バックポート, RubyCIの確認</summary>
+
 ## バックポート
 
 バックポートの方法は
 
 ```sh
-ruby ruby-master/tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
+ruby tool/merger.rb --ticket=バックポートチケットの番号 リビジョン番号,リビジョン番号,...
 ```
 である。チケットの番号、リビジョン番号は数字のみで。バックポートチケットがないこともあるので、その場合は`--ticket=`は省略。
 チケット番号を入れ忘れた場合、コミットメッセージはもちろんもはや変えられないが、Redmine側は
@@ -22,6 +27,8 @@ ruby ruby-master/tool/merger.rb --ticket=バックポートチケットの番号
 原則として、RubySpecを含めて、問題がいっさいない場合しかリリースしない。EかFがあったらバックポート作業に戻る。
 ただし、プラットフォーム特有の何かとか、タイミングによって起きたりするエラーは往々にしてあるので、その辺は以前のリリース時の結果も踏まえて臨機応変に。
 RubySpecのバグとかもたまにあるので、見つけたら報告して直してもらう。
+
+</details>
 
 # リリース作業
 
@@ -43,9 +50,12 @@ ruby tool/merger.rb tag 4.1.0-preview1
 
 **preview/rcをalphaやbetaにしないように。Gem::Versionの比較順はdev < preview < rcという順序を前提にしているため、devを指定しているgemがalphaだと壊れる**
 
-## 2. GitHub Actions でパッケージを作る
+タグを打つと ruby/actions リポジトリで draft-release ワークフローが起動するので、そこでパッケージとリリースアナウンスの雛形が作られるのを待つ。
 
-`ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` レポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
+<details>
+<summary>draft-release ワークフローの詳細</summary>
+
+`ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` リポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
 
 <details>
 <summary>もし、何かしらの事象が発生し起動しない場合</summary>
@@ -76,7 +86,9 @@ Slack に通知が届いたら Amazon S3 `s3://ftp.r-l.o/` の`pub/tmp/` にパ�
 
 draft-release workflow によるテストが全て完了した場合 https://github.com/ruby/www.ruby-lang.org/pull/3342 のようにリリースアナウンスの雛形が作成される。
 
-## 3. パッケージをテストする
+</details>
+
+## 2. パッケージをテストする
 
 RubyCIで緑だから、といって油断はできないので、ちゃんとパッケージ自体をテストする必要がある。
 また、なるべく多様な環境で確認することが望ましい。
@@ -88,7 +100,7 @@ RubyCIで緑だから、といって油断はできないので、ちゃんと�
 wget https://ftp.ruby-lang.org/pub/tmp/ruby-4.0.0-draft.tar.gz
 ```
 
-## 4. リリースする
+## 3. リリースする
 
 リリースとは要するに公開ディレクトリにパッケージファイルを置くことである。
 
@@ -133,7 +145,7 @@ $ ruby tool/gen-github-release.rb v3.0.0 v4.0.1 --no-dry-run # GitHub に作成
 
 最新のstableリリースの場合は、作られたGitHub releaseを編集してSet as the latest releaseにチェックをいれる。
 
-## 5. リリースアナウンスを掲載する
+## 4. リリースアナウンスを掲載する
 ### www\.ruby-lang\.org
 
 前のステップで実行したワークフローが https://github.com/ruby/www.ruby-lang.org/pulls に Pull Request を作る。
