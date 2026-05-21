@@ -30,6 +30,40 @@ RubySpecのバグとかもたまにあるので、見つけたら報告して直
 
 </details>
 
+
+<details>
+
+<summary>パッケージの作成方針とテスト状況</summary>
+
+リリースに関わるパッケージ作成と動作確認は、ruby/actions と ruby/ruby の責務を以下のように分けています。
+
+### パッケージ tar の作成は常に master の `tool/make-snapshot` を使う
+
+毎日の snapshot tarball も次に出てくる draft-release.yml の tarball も、`ruby/ruby/.github/actions/make-snapshot` composite action 経由で master ブランチの `tool/make-snapshot` を呼び出して作成します。各メンテナンスブランチに同名のスクリプトが残っていても、tarball 生成には使いません。これにより、`tool/make-snapshot` の修正は master に入れれば全リリースに伝播します。
+
+- daily snapshot: `ruby/actions` の `upload-tarball.yml` が `uses: ruby/ruby/.github/actions/make-snapshot@master` で 4 ブランチ分を matrix 実行
+- draft release: `ruby/actions` の `draft-release.yml` が同じ composite action を呼び出して `pkg/` を S3 (`pub/tmp/`) にアップロード
+
+### テスト実行は各ブランチの workflow が担う
+
+tarball が壊れていないかの確認は、対象ブランチ(master / ruby_4_0 / ruby_3_4 / ruby_3_3)の `tarball-ubuntu.yml` / `tarball-macos.yml` / `tarball-windows.yml` / `tarball-non-development.yml` を `workflow_call` で呼び出して行います。draft-release のテスト job は対象バージョンに応じてブランチを切り替えて呼び出します(例: `3.3.x` 系なら `ruby/ruby/.github/workflows/tarball-*.yml@ruby_3_3`)。各ブランチ固有の前提(Homebrew Ruby 入れ替え、旧 vcvars など)はブランチ側 workflow に内包されるため、ruby/actions 側で OS 別の分岐は持ちません。
+
+### pull request とスケジュール駆動の使い分け
+
+- 各ブランチの `tarball-test.yml` はコミット毎に tarball 生成 + 全 OS のテストを実行します。
+- 定期実行(daily snapshot の S3 配布、master の `tarball-test-schedule.yml`)は master ブランチに置いた workflow からのみキックします。GitHub Actions の schedule トリガーはデフォルトブランチでしか動かないので、メンテナンスブランチに同名ファイルがあっても schedule では発火しません。
+
+### master でだけ動くファイルとブランチ運用
+
+以下の 2 つは master ブランチでのみ動作する前提で運用しています。
+
+- `.github/actions/make-snapshot/action.yml` — `upload-tarball.yml` / `draft-release.yml` が `@master` 固定で参照するため、メンテナンスブランチに同じファイルが残っていても tarball 生成には使われません。
+- `.github/workflows/tarball-test-schedule.yml` — schedule はデフォルトブランチでしか発火しないため、メンテナンスブランチに残っていてもスケジュール実行はされません。
+
+新しいメンテナンスブランチを切ると、これらのファイルは master からそのままコピーされます。**残っていても害はありませんが、修正は master に入れる必要があります**(メンテナンスブランチで編集しても効きません)。同様の理由で、メンテナンスブランチに対する PR でこれらのファイルだけを変更する PR は意味を持たないので、master 側で対応してください。
+
+</details>
+
 # リリース作業
 
 ## 1. タグを打つ
