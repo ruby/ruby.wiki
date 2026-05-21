@@ -55,7 +55,7 @@ ruby tool/merger.rb tag 4.1.0-preview1
 <details>
 <summary>draft-release ワークフローの詳細</summary>
 
-`ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/publish.yml が trigger され、`ruby/actions` リポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
+`ruby/ruby` にタグを打った時点で https://github.com/ruby/ruby/blob/master/.github/workflows/release.yml が trigger され、`ruby/actions` リポジトリに存在する https://github.com/ruby/actions/actions/workflows/draft-release.yml が起動する。
 
 <details>
 <summary>もし、何かしらの事象が発生し起動しない場合</summary>
