@@ -201,11 +201,11 @@ GitHub Actions によって、雛形が pull request としてすでに作成さ
 
 </details>
 
-GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行ない、以下の通りに `_data/downloads.yml` と `_data/releases.yml` の更新した後マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
+GitHub上のエディタ等何らかの方法でauthorを修正し、必要ならリリース文言の更新を行ない、以下の通りに `_data/downloads.yml` と `_data/releases.yml` の更新内容を確認した後マージする。よくわからんかったら前回のアナウンス文面を穴があくほど見つめるとよい。masterにマージすると、GitHub Actionsによって GitHub Pages にデプロイされる。
 
 #### _data の更新方法
 
-`_data/releases.yml` や `_data/download.yml` 内にリリースしたパッケージの情報の記述があるので、それを更新するのも忘れないように (2024年11月現在、ワークフローで自動化されていない)。これを忘れるとダウンロードページが更新されない。ruby/rubyで `gem install diffy && tool/format-release ../www.ruby-lang.org 4.0.0 .` で生成する。
+`_data/releases.yml` や `_data/downloads.yml` 内にリリースしたパッケージの情報の記述があり、これが更新されないとダウンロードページが更新されない。draft-release ワークフローが作る Pull Request には `tool/format-release` で生成したこれらの更新が含まれているので、マージ前に差分を確認する。Pull Request を手動で作成する場合は、ruby/rubyで `gem install diffy && tool/format-release ../www.ruby-lang.org 4.0.0 .` で生成する。
 
 ### X
 
